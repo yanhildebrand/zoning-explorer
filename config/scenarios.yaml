@@ -1,0 +1,10 @@
+# Scenario grid (full factorial). 5 x 5 x 3 x 2 = 150 scenarios.
+biodiversity_target: [0.30, 0.40, 0.50, 0.60, 0.70]   # share of each feature secured
+carbon_target: [0.30, 0.45, 0.60, 0.75, 0.90]         # share of above-ground carbon secured
+agroforestry_compatibility: [low, central, high]      # which kappa set to use for zone A
+connectivity: {off: 0.0, on: 1.0}                     # boundary penalty multiplier
+
+solver:
+  mip_rel_gap: 0.01
+  time_limit_s: 300
+  threads: 0          # 0 = HiGHS default

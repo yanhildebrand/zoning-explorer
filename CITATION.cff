@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software or its outputs, please cite it as below."
+title: "Gunung Nyiut zoning explorer: multi-zone conservation planning trade-offs for a community-forest landscape in West Kalimantan"
+authors:
+  - family-names: Hildebrand
+    given-names: Jan
+version: 0.1.0
+date-released: 2026-11-20
+license: MIT
+repository-code: "https://github.com/yanhildebrand/zoning-explorer"
+url: "https://yanhildebrand.github.io/zoning-explorer/"
+keywords:
+  - systematic conservation planning
+  - zoning
+  - prioritizr
+  - Borneo
+  - nature-based solutions
+  - trade-offs

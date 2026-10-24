@@ -1,0 +1,30 @@
+# Planning zones. Each planning unit is allocated to exactly one zone.
+zones:
+  P:
+    name: Protection
+    description: No clearing; no hunting of protected species; NTFP collection only.
+    color: "#1b6b3a"
+    livelihood_kept: 0.05       # share of livelihood opportunity still available
+    management_cost: 0.02       # per ha, in livelihood-opportunity units (tie-breaker)
+  A:
+    name: Sustainable use / agroforestry
+    description: Tembawang and rubber agroforests, NTFP, selective use; no clearing of forest.
+    color: "#c9a227"
+    livelihood_kept: 0.50
+    management_cost: 0.01
+  C:
+    name: Community use
+    description: Farming and other uses not restricted by the plan (default zone).
+    color: "#d9d4c7"
+    livelihood_kept: 1.0
+    management_cost: 0.0
+
+# Locked-in allocations (applied before optimisation).
+locks:
+  built_up_fraction_to_C: 0.25   # PUs with at least this share of built-up land go to C
+
+# Boundary penalty weights (relative). Penalising P|C edges more than P|A or A|C edges
+# rewards buffer-zone designs (protection cores wrapped in sustainable-use land).
+boundary:
+  P_edge: 0.5     # applied to every edge where exactly one side is P
+  secured_edge: 0.5   # applied to every edge where exactly one side is P or A

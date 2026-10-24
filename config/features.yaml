@@ -1,0 +1,121 @@
+# Biodiversity and carbon features.
+#
+# Species layers are rule-based "area of habitat"-style models (Brooks et al. 2019) built from
+# elevation limits, habitat associations and sensitivity to fragmentation and hunting. The
+# parameters are expert-judgement placeholders informed by IUCN Red List / BirdLife accounts.
+# They are NOT fitted occupancy models: in the PhD these layers would be replaced by occupancy or
+# SDM outputs from validated camera-trap and acoustic data.
+#
+# Per-cell suitability (0-1):
+#   H = [f * (1 - w + w * s) + m * mosaic_suitability] * E(elev) * k^gamma * (1 - h * exp(-tt / tau))
+#     f  forest fraction (2024)          s  forest structure (AGB / agb_ref, capped at 1)
+#     m  open/mosaic fraction            E  elevation suitability (soft upper limit)
+#     k  structural connectivity         tt travel time from the nearest settlement (h)
+#   w = forest_structure_weight, gamma = connectivity_exponent, h = hunting_sensitivity
+#
+# kappa: share of a feature "secured" when a PU is in the sustainable-use / agroforestry zone A,
+# for the low / central / high agroforestry-compatibility scenarios. Protection secures 1.0;
+# community use secures 0.
+
+settings:
+  agb_ref: 250            # Mg/ha treated as fully mature forest structure
+  hunting_tau_h: 1.5      # e-folding travel time for hunting pressure
+  elevation_soft_margin_m: 200
+  connectivity_radius_m: 2000
+  stream_min_km2: 10       # DEM-derived streams draining at least this area
+
+ecosystems:
+  - {id: forest_lowland, name: Lowland forest (<300 m), elev: [-100, 300]}
+  - {id: forest_hill, name: Hill forest (300-900 m), elev: [300, 900]}
+  - {id: forest_montane, name: Upper hill & montane forest (>900 m), elev: [900, 4000]}
+  - {id: forest_riparian, name: Riparian forest (<100 m from rivers), riparian_m: 100}
+ecosystem_kappa: {low: 0.3, central: 0.5, high: 0.7}
+
+carbon:
+  carbon_fraction: 0.47   # IPCC default C fraction of dry biomass
+  kappa: {low: 0.6, central: 0.75, high: 0.9}
+
+species:
+  - id: helmeted_hornbill
+    name: Helmeted hornbill
+    scientific: Rhinoplax vigil
+    iucn: CR
+    elev_max: 1500
+    forest_structure_weight: 0.8
+    mosaic_suitability: 0.0
+    connectivity_exponent: 1.0
+    hunting_sensitivity: 0.8     # casque trade
+    kappa: {low: 0.05, central: 0.15, high: 0.30}
+  - id: rhinoceros_hornbill
+    name: Rhinoceros hornbill
+    scientific: Buceros rhinoceros
+    iucn: VU
+    elev_max: 1400
+    forest_structure_weight: 0.5
+    mosaic_suitability: 0.0
+    connectivity_exponent: 0.7
+    hunting_sensitivity: 0.6
+    kappa: {low: 0.10, central: 0.25, high: 0.40}
+  - id: abbotts_gibbon
+    name: Abbott's grey gibbon
+    scientific: Hylobates abbotti
+    iucn: EN
+    elev_max: 1500
+    forest_structure_weight: 0.6
+    mosaic_suitability: 0.0
+    connectivity_exponent: 1.5   # arboreal; needs canopy continuity
+    hunting_sensitivity: 0.5
+    kappa: {low: 0.10, central: 0.30, high: 0.50}
+  - id: sunda_pangolin
+    name: Sunda pangolin
+    scientific: Manis javanica
+    iucn: CR
+    elev_max: 1700
+    forest_structure_weight: 0.2
+    mosaic_suitability: 0.3
+    connectivity_exponent: 0.3
+    hunting_sensitivity: 0.9     # trafficking
+    kappa: {low: 0.30, central: 0.50, high: 0.70}
+  - id: clouded_leopard
+    name: Sunda clouded leopard
+    scientific: Neofelis diardi
+    iucn: VU
+    elev_max: 1500
+    forest_structure_weight: 0.4
+    mosaic_suitability: 0.05
+    connectivity_exponent: 1.0   # wide-ranging
+    hunting_sensitivity: 0.4
+    kappa: {low: 0.10, central: 0.30, high: 0.50}
+  - id: sun_bear
+    name: Sun bear
+    scientific: Helarctos malayanus
+    iucn: VU
+    elev_max: 2100
+    forest_structure_weight: 0.5
+    mosaic_suitability: 0.05
+    connectivity_exponent: 0.8
+    hunting_sensitivity: 0.5
+    kappa: {low: 0.10, central: 0.30, high: 0.50}
+  - id: bearded_pig
+    name: Bornean bearded pig
+    scientific: Sus barbatus
+    iucn: VU
+    elev_max: 1700
+    forest_structure_weight: 0.3
+    mosaic_suitability: 0.2
+    connectivity_exponent: 0.5
+    hunting_sensitivity: 0.6     # key bushmeat species for Dayak households
+    kappa: {low: 0.30, central: 0.50, high: 0.70}
+
+livelihood:
+  # Livelihood opportunity index per ha (0-1): suitability for farming/agroforestry x access.
+  slope_full_deg: 8
+  slope_zero_deg: 30
+  elev_full_m: 500
+  elev_zero_m: 1000
+  access_tau_h: 1.0       # e-folding travel time from the village
+  current_use:            # multiplier by current cover (conversion effort)
+    open: 1.0             # cropland, grassland, shrubland, bare (fallow mosaic)
+    low_biomass_tree: 0.85  # AGB below threshold: rubber/agroforest/young secondary
+    high_biomass_tree: 0.5  # mature forest
+    low_biomass_threshold: 100

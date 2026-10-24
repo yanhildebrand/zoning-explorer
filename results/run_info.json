@@ -1,0 +1,8 @@
+{
+  "fingerprint": "ba38eb37d63302fa",
+  "n_scenarios": 150,
+  "beta_ref": 2.667269706726074,
+  "highs_version": "1.15.1",
+  "max_gap": 0.008340999927993678,
+  "total_runtime_s": 509.18999999999994
+}

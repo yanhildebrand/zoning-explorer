@@ -1,0 +1,242 @@
+{
+  "bii_bii_2020_6.027306742484626_107.17343002732866_cog": {
+    "bytes": 2248631,
+    "path": "data/raw/bii/bii_2020_6.027306742484626_107.17343002732866_cog.tif",
+    "retrieved": "2026-10-24T17:17:04Z",
+    "url": "https://pcdata01euw.blob.core.windows.net/impact/bii-v1/bii_2020/bii_2020_6.027306742484626_107.17343002732866_cog.tif",
+    "window": [
+      2672,
+      5283,
+      973,
+      712
+    ]
+  },
+  "cci_AGB_2024_N10E100": {
+    "bytes": 469727,
+    "path": "data/raw/cci_biomass/AGB_2024_N10E100.tif",
+    "retrieved": "2026-10-24T17:16:50Z",
+    "url": "https://dap.ceda.ac.uk/neodc/esacci/biomass/data/agb/maps/v7.0/geotiff/2024/N10E100_ESACCI-BIOMASS-L4-AGB-MERGED-100m-2024-fv7.0.tif",
+    "window": [
+      10771,
+      9808,
+      479,
+      720
+    ]
+  },
+  "cci_AGB_2024_N10E110": {
+    "bytes": 503592,
+    "path": "data/raw/cci_biomass/AGB_2024_N10E110.tif",
+    "retrieved": "2026-10-24T17:16:54Z",
+    "url": "https://dap.ceda.ac.uk/neodc/esacci/biomass/data/agb/maps/v7.0/geotiff/2024/N10E110_ESACCI-BIOMASS-L4-AGB-MERGED-100m-2024-fv7.0.tif",
+    "window": [
+      0,
+      9808,
+      504,
+      720
+    ]
+  },
+  "cci_AGB_SD_2024_N10E100": {
+    "bytes": 426890,
+    "path": "data/raw/cci_biomass/AGB_SD_2024_N10E100.tif",
+    "retrieved": "2026-10-24T17:16:56Z",
+    "url": "https://dap.ceda.ac.uk/neodc/esacci/biomass/data/agb/maps/v7.0/geotiff/2024/N10E100_ESACCI-BIOMASS-L4-AGB_SD-MERGED-100m-2024-fv7.0.tif",
+    "window": [
+      10771,
+      9808,
+      479,
+      720
+    ]
+  },
+  "cci_AGB_SD_2024_N10E110": {
+    "bytes": 473409,
+    "path": "data/raw/cci_biomass/AGB_SD_2024_N10E110.tif",
+    "retrieved": "2026-10-24T17:16:58Z",
+    "url": "https://dap.ceda.ac.uk/neodc/esacci/biomass/data/agb/maps/v7.0/geotiff/2024/N10E110_ESACCI-BIOMASS-L4-AGB_SD-MERGED-100m-2024-fv7.0.tif",
+    "window": [
+      0,
+      9808,
+      504,
+      720
+    ]
+  },
+  "dem_Copernicus_DSM_COG_10_N00_00_E109_00_DEM": {
+    "bytes": 6831180,
+    "path": "data/raw/dem/Copernicus_DSM_COG_10_N00_00_E109_00_DEM.tif",
+    "retrieved": "2026-10-24T17:16:59Z",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N00_00_E109_00_DEM/Copernicus_DSM_COG_10_N00_00_E109_00_DEM.tif",
+    "window": [
+      2068,
+      0,
+      1532,
+      1292
+    ]
+  },
+  "dem_Copernicus_DSM_COG_10_N00_00_E110_00_DEM": {
+    "bytes": 7192477,
+    "path": "data/raw/dem/Copernicus_DSM_COG_10_N00_00_E110_00_DEM.tif",
+    "retrieved": "2026-10-24T17:17:00Z",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N00_00_E110_00_DEM/Copernicus_DSM_COG_10_N00_00_E110_00_DEM.tif",
+    "window": [
+      0,
+      0,
+      1614,
+      1292
+    ]
+  },
+  "dem_Copernicus_DSM_COG_10_N01_00_E109_00_DEM": {
+    "bytes": 5386738,
+    "path": "data/raw/dem/Copernicus_DSM_COG_10_N01_00_E109_00_DEM.tif",
+    "retrieved": "2026-10-24T17:17:01Z",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N01_00_E109_00_DEM/Copernicus_DSM_COG_10_N01_00_E109_00_DEM.tif",
+    "window": [
+      2068,
+      2588,
+      1532,
+      1012
+    ]
+  },
+  "dem_Copernicus_DSM_COG_10_N01_00_E110_00_DEM": {
+    "bytes": 5694876,
+    "path": "data/raw/dem/Copernicus_DSM_COG_10_N01_00_E110_00_DEM.tif",
+    "retrieved": "2026-10-24T17:17:02Z",
+    "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N01_00_E110_00_DEM/Copernicus_DSM_COG_10_N01_00_E110_00_DEM.tif",
+    "window": [
+      0,
+      2588,
+      1614,
+      1012
+    ]
+  },
+  "gbif_occurrences": {
+    "bbox": [
+      108.5,
+      -4.5,
+      119.5,
+      7.5
+    ],
+    "bytes": 3554603,
+    "path": "data/raw/gbif/occurrences.json",
+    "retrieved": "2026-10-24T17:35:14Z",
+    "url": "https://api.gbif.org/v1/occurrence/search"
+  },
+  "geoboundaries_IDN_ADM2": {
+    "bytes": 11002896,
+    "path": "data/raw/geoboundaries/IDN_ADM2.geojson",
+    "retrieved": "2026-10-24T17:16:07Z",
+    "source": "Badan Pusat Statistik (BPS - Statistics Indonesia), World Food Programme, OCHA ROAP",
+    "url": "https://github.com/wmgeolab/geoBoundaries/raw/9469f09/releaseData/gbOpen/IDN/ADM2/geoBoundaries-IDN-ADM2_simplified.geojson",
+    "year": "2020"
+  },
+  "hansen_datamask_10N_100E": {
+    "bytes": 9440,
+    "path": "data/raw/hansen/datamask_10N_100E.tif",
+    "retrieved": "2026-10-24T17:16:46Z",
+    "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_datamask_10N_100E.tif",
+    "window": [
+      38297,
+      34875,
+      1703,
+      2560
+    ]
+  },
+  "hansen_datamask_10N_110E": {
+    "bytes": 11152,
+    "path": "data/raw/hansen/datamask_10N_110E.tif",
+    "retrieved": "2026-10-24T17:16:49Z",
+    "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_datamask_10N_110E.tif",
+    "window": [
+      0,
+      34875,
+      1793,
+      2560
+    ]
+  },
+  "hansen_lossyear_10N_100E": {
+    "bytes": 869453,
+    "path": "data/raw/hansen/lossyear_10N_100E.tif",
+    "retrieved": "2026-10-24T17:16:40Z",
+    "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_10N_100E.tif",
+    "window": [
+      38297,
+      34875,
+      1703,
+      2560
+    ]
+  },
+  "hansen_lossyear_10N_110E": {
+    "bytes": 747586,
+    "path": "data/raw/hansen/lossyear_10N_110E.tif",
+    "retrieved": "2026-10-24T17:16:44Z",
+    "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_lossyear_10N_110E.tif",
+    "window": [
+      0,
+      34875,
+      1793,
+      2560
+    ]
+  },
+  "hansen_treecover2000_10N_100E": {
+    "bytes": 1957963,
+    "path": "data/raw/hansen/treecover2000_10N_100E.tif",
+    "retrieved": "2026-10-24T17:16:26Z",
+    "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_10N_100E.tif",
+    "window": [
+      38297,
+      34875,
+      1703,
+      2560
+    ]
+  },
+  "hansen_treecover2000_10N_110E": {
+    "bytes": 2137758,
+    "path": "data/raw/hansen/treecover2000_10N_110E.tif",
+    "retrieved": "2026-10-24T17:16:36Z",
+    "url": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2024-v1.12/Hansen_GFC-2024-v1.12_treecover2000_10N_110E.tif",
+    "window": [
+      0,
+      34875,
+      1793,
+      2560
+    ]
+  },
+  "osm_core_area": {
+    "bytes": 38117,
+    "path": "data/raw/osm/core_area.json",
+    "query": "[out:json][timeout:120];way(542814748);out geom tags;",
+    "retrieved": "2026-10-24T17:16:05Z",
+    "url": "https://overpass-api.de/api/interpreter"
+  },
+  "osm_places": {
+    "bytes": 50849,
+    "path": "data/raw/osm/places.json",
+    "query": "[out:json][timeout:120][bbox:0.64121,109.57439,1.28108,110.44830];(node[\"place\"];way[\"place\"];);out center tags;",
+    "retrieved": "2026-10-24T17:18:19Z",
+    "url": "https://overpass-api.de/api/interpreter"
+  },
+  "osm_roads": {
+    "bytes": 7286113,
+    "path": "data/raw/osm/roads.json",
+    "query": "[out:json][timeout:180][bbox:0.64121,109.57439,1.28108,110.44830];way[\"highway\"];out geom tags;",
+    "retrieved": "2026-10-24T17:17:48Z",
+    "url": "https://overpass-api.de/api/interpreter"
+  },
+  "osm_waterways": {
+    "bytes": 1205697,
+    "path": "data/raw/osm/waterways.json",
+    "query": "[out:json][timeout:180][bbox:0.64121,109.57439,1.28108,110.44830];way[\"waterway\"~\"^(river|stream|canal)$\"];out geom tags;",
+    "retrieved": "2026-10-24T17:18:54Z",
+    "url": "https://overpass-api.de/api/interpreter"
+  },
+  "worldcover_N00E108": {
+    "bytes": 1384204,
+    "path": "data/raw/worldcover/worldcover_N00E108.tif",
+    "retrieved": "2026-10-24T17:16:17Z",
+    "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N00E108_Map.tif",
+    "window": [
+      18892,
+      20627,
+      10487,
+      7679
+    ]
+  }
+}

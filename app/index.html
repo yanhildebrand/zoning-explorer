@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gunung Nyiut Zoning Explorer</title>
+  <meta name="description" content="Multi-zone conservation planning trade-offs between biodiversity, carbon and livelihoods for a community-forest landscape in West Kalimantan, Indonesian Borneo.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b6b3a'/%3E%3Cpath d='M16 5 7 21h6v6h6v-6h6z' fill='%23f4efe1'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Gunung Nyiut zoning explorer</h1>
+      <p class="subtitle">Biodiversity · carbon · livelihood trade-offs in a West Kalimantan forest landscape</p>
+    </div>
+    <nav class="toplinks">
+      <button type="button" id="about-btn" class="linkbtn">About &amp; limitations</button>
+      <a href="methods.pdf" target="_blank" rel="noopener">Methods (PDF)</a>
+      <a href="https://github.com/yanhildebrand/zoning-explorer" target="_blank" rel="noopener">Code</a>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <aside class="panel" aria-label="Scenario controls and results">
+      <section class="intro">
+        <p>Move the sliders to switch between <strong id="n-scen">150</strong> precomputed
+          zoning plans. Each plan meets its biodiversity and carbon targets at the
+          <em>least loss of livelihood opportunity</em>.</p>
+        <p class="caveat">Demonstrator built on open data. It is not a zoning recommendation;
+          see <button type="button" class="inline-link" data-open-about>limitations</button>.</p>
+      </section>
+
+      <section class="controls" aria-label="Scenario">
+        <div class="control">
+          <label for="s-bio">Biodiversity target <output id="o-bio"></output></label>
+          <input type="range" id="s-bio" min="0" max="4" step="1" value="2">
+          <div class="ticks" id="t-bio"></div>
+          <p class="hint">Share of each of 11 forest-type and species features to secure.</p>
+        </div>
+        <div class="control">
+          <label for="s-carbon">Carbon target <output id="o-carbon"></output></label>
+          <input type="range" id="s-carbon" min="0" max="4" step="1" value="2">
+          <div class="ticks" id="t-carbon"></div>
+          <p class="hint">Share of above-ground carbon to secure.</p>
+        </div>
+        <div class="control">
+          <span class="label" id="l-compat">Agroforestry compatibility
+            <button type="button" class="info" aria-label="What is agroforestry compatibility?" data-tip="How much of a species' habitat value an agroforestry/sustainable-use zone keeps. Field data (camera traps, acoustics in agroforests vs forest) would pin this down; here it is a scenario axis.">?</button></span>
+          <div class="segmented" role="radiogroup" aria-labelledby="l-compat" id="g-compat"></div>
+        </div>
+        <div class="control">
+          <span class="label" id="l-conn">Connectivity
+            <button type="button" class="info" aria-label="What does connectivity do?" data-tip="Adds a boundary penalty so zones form compact, connected blocks, and protection cores are wrapped in sustainable-use buffers rather than bordering farmland directly.">?</button></span>
+          <div class="segmented" role="radiogroup" aria-labelledby="l-conn" id="g-conn"></div>
+        </div>
+      </section>
+
+      <section class="metrics" aria-live="polite">
+        <div class="stat"><span class="stat-label">Livelihood opportunity kept</span><span class="stat-value" id="m-liv"></span><span class="stat-sub" id="m-liv-sub"></span></div>
+        <div class="stat"><span class="stat-label">Carbon secured</span><span class="stat-value" id="m-carbon"></span><span class="stat-sub" id="m-carbon-sub"></span></div>
+        <div class="stat"><span class="stat-label">Biodiversity secured</span><span class="stat-value" id="m-bio"></span><span class="stat-sub" id="m-bio-sub"></span></div>
+        <div class="stat"><span class="stat-label">Connected network</span><span class="stat-value" id="m-conn"></span><span class="stat-sub" id="m-conn-sub"></span></div>
+      </section>
+
+      <section>
+        <h2>Zone areas</h2>
+        <div class="zonebar" id="zonebar"></div>
+        <ul class="zonelegend" id="zonelegend"></ul>
+      </section>
+
+      <section>
+        <h2>Trade-off</h2>
+        <p class="hint" id="chart-hint">Every dot is a plan. The line follows the biodiversity slider at the current carbon target; click a dot to load that plan.</p>
+        <div id="chart" class="chart"></div>
+        <div class="chart-legend" id="chart-legend"></div>
+      </section>
+
+      <section>
+        <h2>Features secured</h2>
+        <p class="hint">Bar: share secured. Tick: target. Grey tick: reserve alone.</p>
+        <div id="features" class="features"></div>
+      </section>
+
+      <footer class="credits">
+        Data: Hansen/UMD/Google/USGS/NASA GFC v1.12, ESA WorldCover 2021, ESA CCI Biomass v7,
+        Copernicus DEM, Impact Observatory BII, © OpenStreetMap contributors, geoBoundaries, GBIF.
+        Solver: HiGHS. Built by Jan Hildebrand.
+      </footer>
+    </aside>
+
+    <section class="mapwrap" aria-label="Map">
+      <div id="map"></div>
+      <div class="mapctl" id="mapctl">
+        <div class="ctlrow">
+          <span class="ctllabel">Show</span>
+          <div class="segmented small" role="radiogroup" aria-label="Map view" id="g-view"></div>
+        </div>
+        <div class="ctlrow">
+          <label class="ctllabel" for="layer-select">Data layer</label>
+          <select id="layer-select"></select>
+        </div>
+        <div class="ctlrow">
+          <label class="ctllabel" for="opacity">Zoning opacity</label>
+          <input type="range" id="opacity" min="0" max="1" step="0.05" value="0.8">
+        </div>
+        <div class="ctlrow">
+          <span class="ctllabel">Basemap</span>
+          <div class="segmented small" role="radiogroup" aria-label="Basemap" id="g-base"></div>
+        </div>
+      </div>
+      <div class="maplegend" id="maplegend"></div>
+      <div class="loading" id="loading">Loading scenarios…</div>
+    </section>
+  </main>
+
+  <dialog id="about">
+    <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+    <h2>About this explorer</h2>
+    <p><strong>What it is.</strong> A reproducible demonstrator of multi-zone conservation planning
+      for the landscape around Cagar Alam Gunung Nyiut (Bengkayang, Landak and Sanggau regencies,
+      West Kalimantan). The planning region is the nature reserve plus a 10 km belt of surrounding
+      village land on the Indonesian side (<span id="a-area"></span>). It stands in for a
+      community-led landscape whose real village boundaries are not public.</p>
+    <p><strong>How plans are made.</strong> The region is split into 25 ha planning units. Each unit
+      goes to one of three zones: <em>protection</em>, <em>sustainable use / agroforestry</em>
+      (no forest clearing) or <em>community use</em> (not restricted by the plan). An integer
+      programme (the prioritizr/Marxan-with-Zones minimum-set formulation, solved with HiGHS) meets
+      the targets for forest types, indicator species and carbon at the smallest loss of
+      livelihood opportunity. The reserve is locked into protection.</p>
+    <p><strong>Limitations.</strong></p>
+    <ul>
+      <li>Species layers are rule-based habitat models (elevation, forest structure, connectivity,
+        hunting pressure). They are not occupancy models. Validated camera-trap and acoustic data
+        would replace them.</li>
+      <li>The livelihood opportunity index (slope, elevation, travel time, current use) is a proxy.
+        It is not household income, tenure or customary land use.</li>
+      <li>Biomass (ESA CCI) carries large per-pixel uncertainty and over-estimates low biomass.</li>
+      <li>Village boundaries, customary rules and existing permits are not represented.</li>
+    </ul>
+    <p><strong>How it should be used.</strong> As a starting point for conversations, not an answer.
+      Zoning with communities needs free, prior and informed consent, participatory mapping of
+      customary land and use, and community-defined targets. The tool makes the trade-offs
+      visible so those choices can be discussed. It does not make them.</p>
+    <p class="hint">Methods: <a href="methods.pdf" target="_blank" rel="noopener">2-page note (PDF)</a> ·
+      Code and data provenance: <a href="https://github.com/yanhildebrand/zoning-explorer" target="_blank" rel="noopener">GitHub</a></p>
+  </dialog>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script type="module" src="app.js?v=2"></script>
+</body>
+</html>

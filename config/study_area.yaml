@@ -1,0 +1,19 @@
+# Study area definition. Everything downstream is derived from this file, so pointing the
+# pipeline at another landscape (e.g. the actual project villages) only requires editing it.
+name: Gunung Nyiut–Penrissen landscape
+region: West Kalimantan, Indonesia
+crs: EPSG:32649            # UTM 49N
+analysis_res_m: 100        # resolution of derived layers
+pu_size_m: 500             # planning unit edge length (25 ha)
+context_margin_m: 5000     # extra margin around the AOI for neighbourhood/accessibility analyses
+
+core_area:
+  label: Cagar Alam Gunung Nyiut (Nyiut Penrissen Nature Reserve)
+  osm: {type: way, id: 542814748}
+  lock_to_zone: P
+
+# Planning region = core area buffered by this distance, clipped to `clip_country`.
+buffer_m: 10000
+clip_country:
+  iso3: IDN                # geoBoundaries gbOpen ADM2 (used to drop the Sarawak side)
+  level: ADM2

@@ -1,0 +1,169 @@
+{
+  "pu_grid": {
+    "crs": "EPSG:32649",
+    "x0": 342500,
+    "y0": 140500,
+    "res": 500,
+    "width": 190,
+    "height": 137
+  },
+  "n_pu": 11730,
+  "n_edges": 23169,
+  "features": [
+    {
+      "id": "forest_lowland",
+      "name": "Lowland forest (<300 m)",
+      "group": "ecosystem",
+      "kappa": {
+        "low": 0.3,
+        "central": 0.5,
+        "high": 0.7
+      }
+    },
+    {
+      "id": "forest_hill",
+      "name": "Hill forest (300-900 m)",
+      "group": "ecosystem",
+      "kappa": {
+        "low": 0.3,
+        "central": 0.5,
+        "high": 0.7
+      }
+    },
+    {
+      "id": "forest_montane",
+      "name": "Upper hill & montane forest (>900 m)",
+      "group": "ecosystem",
+      "kappa": {
+        "low": 0.3,
+        "central": 0.5,
+        "high": 0.7
+      }
+    },
+    {
+      "id": "forest_riparian",
+      "name": "Riparian forest (<100 m from rivers)",
+      "group": "ecosystem",
+      "kappa": {
+        "low": 0.3,
+        "central": 0.5,
+        "high": 0.7
+      }
+    },
+    {
+      "id": "helmeted_hornbill",
+      "name": "Helmeted hornbill",
+      "group": "species",
+      "kappa": {
+        "low": 0.05,
+        "central": 0.15,
+        "high": 0.3
+      },
+      "scientific": "Rhinoplax vigil",
+      "iucn": "CR"
+    },
+    {
+      "id": "rhinoceros_hornbill",
+      "name": "Rhinoceros hornbill",
+      "group": "species",
+      "kappa": {
+        "low": 0.1,
+        "central": 0.25,
+        "high": 0.4
+      },
+      "scientific": "Buceros rhinoceros",
+      "iucn": "VU"
+    },
+    {
+      "id": "abbotts_gibbon",
+      "name": "Abbott's grey gibbon",
+      "group": "species",
+      "kappa": {
+        "low": 0.1,
+        "central": 0.3,
+        "high": 0.5
+      },
+      "scientific": "Hylobates abbotti",
+      "iucn": "EN"
+    },
+    {
+      "id": "sunda_pangolin",
+      "name": "Sunda pangolin",
+      "group": "species",
+      "kappa": {
+        "low": 0.3,
+        "central": 0.5,
+        "high": 0.7
+      },
+      "scientific": "Manis javanica",
+      "iucn": "CR"
+    },
+    {
+      "id": "clouded_leopard",
+      "name": "Sunda clouded leopard",
+      "group": "species",
+      "kappa": {
+        "low": 0.1,
+        "central": 0.3,
+        "high": 0.5
+      },
+      "scientific": "Neofelis diardi",
+      "iucn": "VU"
+    },
+    {
+      "id": "sun_bear",
+      "name": "Sun bear",
+      "group": "species",
+      "kappa": {
+        "low": 0.1,
+        "central": 0.3,
+        "high": 0.5
+      },
+      "scientific": "Helarctos malayanus",
+      "iucn": "VU"
+    },
+    {
+      "id": "bearded_pig",
+      "name": "Bornean bearded pig",
+      "group": "species",
+      "kappa": {
+        "low": 0.3,
+        "central": 0.5,
+        "high": 0.7
+      },
+      "scientific": "Sus barbatus",
+      "iucn": "VU"
+    },
+    {
+      "id": "carbon",
+      "name": "Above-ground carbon",
+      "group": "carbon",
+      "kappa": {
+        "low": 0.6,
+        "central": 0.75,
+        "high": 0.9
+      },
+      "unit": "tC"
+    }
+  ],
+  "totals": {
+    "forest_lowland": 66990.84375,
+    "forest_hill": 67828.796875,
+    "forest_montane": 24955.115234375,
+    "forest_riparian": 9960.94921875,
+    "helmeted_hornbill": 104897.640625,
+    "rhinoceros_hornbill": 123216.2109375,
+    "abbotts_gibbon": 109584.078125,
+    "sunda_pangolin": 120034.9375,
+    "clouded_leopard": 126755.171875,
+    "sun_bear": 126010.015625,
+    "bearded_pig": 131945.5625,
+    "carbon": 31585084.0
+  },
+  "livelihood_total": 53232.71875,
+  "locks": {
+    "": 8067,
+    "P": 3662,
+    "C": 1
+  }
+}

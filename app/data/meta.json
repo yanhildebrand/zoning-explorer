@@ -1,0 +1,1034 @@
+{
+ "title": "Gunung Nyiut zoning explorer",
+ "study_area": {
+  "name": "Gunung Nyiut\u2013Penrissen landscape",
+  "core_label": "Cagar Alam Gunung Nyiut (Nyiut Penrissen Nature Reserve)",
+  "core_area_ha": 91817,
+  "region_area_ha": 293523,
+  "regencies": [
+   "Bengkayang",
+   "Landak",
+   "Sanggau"
+  ],
+  "bounds_ll": [
+   109.63083540942552,
+   0.6989222385235403,
+   110.39277532455354,
+   1.2219071510991744
+  ]
+ },
+ "pu": {
+  "width": 190,
+  "height": 137,
+  "n": 11730,
+  "size_m": 500,
+  "corners": [
+   [
+    109.584386,
+    1.270755
+   ],
+   [
+    110.4382,
+    1.271084
+   ],
+   [
+    110.438301,
+    0.651375
+   ],
+   [
+    109.584641,
+    0.651206
+   ]
+  ]
+ },
+ "raster_corners": [
+  [
+   109.584386,
+   1.270755
+  ],
+  [
+   110.4382,
+   1.271084
+  ],
+  [
+   110.438301,
+   0.651375
+  ],
+  [
+   109.584641,
+   0.651206
+  ]
+ ],
+ "zones": [
+  {
+   "code": 0,
+   "id": "C",
+   "name": "Community use",
+   "description": "Farming and other uses not restricted by the plan (default zone).",
+   "color": "#d9d4c7",
+   "livelihood_kept": 1.0
+  },
+  {
+   "code": 1,
+   "id": "A",
+   "name": "Sustainable use / agroforestry",
+   "description": "Tembawang and rubber agroforests, NTFP, selective use; no clearing of forest.",
+   "color": "#c9a227",
+   "livelihood_kept": 0.5
+  },
+  {
+   "code": 2,
+   "id": "P",
+   "name": "Protection",
+   "description": "No clearing; no hunting of protected species; NTFP collection only.",
+   "color": "#1b6b3a",
+   "livelihood_kept": 0.05
+  }
+ ],
+ "features": [
+  {
+   "id": "forest_lowland",
+   "name": "Lowland forest (<300 m)",
+   "group": "ecosystem",
+   "kappa": {
+    "low": 0.3,
+    "central": 0.5,
+    "high": 0.7
+   },
+   "total": 66990.8
+  },
+  {
+   "id": "forest_hill",
+   "name": "Hill forest (300-900 m)",
+   "group": "ecosystem",
+   "kappa": {
+    "low": 0.3,
+    "central": 0.5,
+    "high": 0.7
+   },
+   "total": 67828.8
+  },
+  {
+   "id": "forest_montane",
+   "name": "Upper hill & montane forest (>900 m)",
+   "group": "ecosystem",
+   "kappa": {
+    "low": 0.3,
+    "central": 0.5,
+    "high": 0.7
+   },
+   "total": 24955.1
+  },
+  {
+   "id": "forest_riparian",
+   "name": "Riparian forest (<100 m from rivers)",
+   "group": "ecosystem",
+   "kappa": {
+    "low": 0.3,
+    "central": 0.5,
+    "high": 0.7
+   },
+   "total": 9960.9
+  },
+  {
+   "id": "helmeted_hornbill",
+   "name": "Helmeted hornbill",
+   "group": "species",
+   "scientific": "Rhinoplax vigil",
+   "iucn": "CR",
+   "kappa": {
+    "low": 0.05,
+    "central": 0.15,
+    "high": 0.3
+   },
+   "total": 104897.6
+  },
+  {
+   "id": "rhinoceros_hornbill",
+   "name": "Rhinoceros hornbill",
+   "group": "species",
+   "scientific": "Buceros rhinoceros",
+   "iucn": "VU",
+   "kappa": {
+    "low": 0.1,
+    "central": 0.25,
+    "high": 0.4
+   },
+   "total": 123216.2
+  },
+  {
+   "id": "abbotts_gibbon",
+   "name": "Abbott's grey gibbon",
+   "group": "species",
+   "scientific": "Hylobates abbotti",
+   "iucn": "EN",
+   "kappa": {
+    "low": 0.1,
+    "central": 0.3,
+    "high": 0.5
+   },
+   "total": 109584.1
+  },
+  {
+   "id": "sunda_pangolin",
+   "name": "Sunda pangolin",
+   "group": "species",
+   "scientific": "Manis javanica",
+   "iucn": "CR",
+   "kappa": {
+    "low": 0.3,
+    "central": 0.5,
+    "high": 0.7
+   },
+   "total": 120034.9
+  },
+  {
+   "id": "clouded_leopard",
+   "name": "Sunda clouded leopard",
+   "group": "species",
+   "scientific": "Neofelis diardi",
+   "iucn": "VU",
+   "kappa": {
+    "low": 0.1,
+    "central": 0.3,
+    "high": 0.5
+   },
+   "total": 126755.2
+  },
+  {
+   "id": "sun_bear",
+   "name": "Sun bear",
+   "group": "species",
+   "scientific": "Helarctos malayanus",
+   "iucn": "VU",
+   "kappa": {
+    "low": 0.1,
+    "central": 0.3,
+    "high": 0.5
+   },
+   "total": 126010.0
+  },
+  {
+   "id": "bearded_pig",
+   "name": "Bornean bearded pig",
+   "group": "species",
+   "scientific": "Sus barbatus",
+   "iucn": "VU",
+   "kappa": {
+    "low": 0.3,
+    "central": 0.5,
+    "high": 0.7
+   },
+   "total": 131945.6
+  },
+  {
+   "id": "carbon",
+   "name": "Above-ground carbon",
+   "group": "carbon",
+   "kappa": {
+    "low": 0.6,
+    "central": 0.75,
+    "high": 0.9
+   },
+   "total": 31585084.0
+  }
+ ],
+ "axes": {
+  "biodiversity_target": [
+   0.3,
+   0.4,
+   0.5,
+   0.6,
+   0.7
+  ],
+  "carbon_target": [
+   0.3,
+   0.45,
+   0.6,
+   0.75,
+   0.9
+  ],
+  "compat": [
+   "low",
+   "central",
+   "high"
+  ],
+  "connectivity": [
+   0.0,
+   1.0
+  ]
+ },
+ "scenario_order": [
+  "b30_c30_low_k00",
+  "b30_c30_low_k10",
+  "b30_c30_central_k00",
+  "b30_c30_central_k10",
+  "b30_c30_high_k00",
+  "b30_c30_high_k10",
+  "b30_c45_low_k00",
+  "b30_c45_low_k10",
+  "b30_c45_central_k00",
+  "b30_c45_central_k10",
+  "b30_c45_high_k00",
+  "b30_c45_high_k10",
+  "b30_c60_low_k00",
+  "b30_c60_low_k10",
+  "b30_c60_central_k00",
+  "b30_c60_central_k10",
+  "b30_c60_high_k00",
+  "b30_c60_high_k10",
+  "b30_c75_low_k00",
+  "b30_c75_low_k10",
+  "b30_c75_central_k00",
+  "b30_c75_central_k10",
+  "b30_c75_high_k00",
+  "b30_c75_high_k10",
+  "b30_c90_low_k00",
+  "b30_c90_low_k10",
+  "b30_c90_central_k00",
+  "b30_c90_central_k10",
+  "b30_c90_high_k00",
+  "b30_c90_high_k10",
+  "b40_c30_low_k00",
+  "b40_c30_low_k10",
+  "b40_c30_central_k00",
+  "b40_c30_central_k10",
+  "b40_c30_high_k00",
+  "b40_c30_high_k10",
+  "b40_c45_low_k00",
+  "b40_c45_low_k10",
+  "b40_c45_central_k00",
+  "b40_c45_central_k10",
+  "b40_c45_high_k00",
+  "b40_c45_high_k10",
+  "b40_c60_low_k00",
+  "b40_c60_low_k10",
+  "b40_c60_central_k00",
+  "b40_c60_central_k10",
+  "b40_c60_high_k00",
+  "b40_c60_high_k10",
+  "b40_c75_low_k00",
+  "b40_c75_low_k10",
+  "b40_c75_central_k00",
+  "b40_c75_central_k10",
+  "b40_c75_high_k00",
+  "b40_c75_high_k10",
+  "b40_c90_low_k00",
+  "b40_c90_low_k10",
+  "b40_c90_central_k00",
+  "b40_c90_central_k10",
+  "b40_c90_high_k00",
+  "b40_c90_high_k10",
+  "b50_c30_low_k00",
+  "b50_c30_low_k10",
+  "b50_c30_central_k00",
+  "b50_c30_central_k10",
+  "b50_c30_high_k00",
+  "b50_c30_high_k10",
+  "b50_c45_low_k00",
+  "b50_c45_low_k10",
+  "b50_c45_central_k00",
+  "b50_c45_central_k10",
+  "b50_c45_high_k00",
+  "b50_c45_high_k10",
+  "b50_c60_low_k00",
+  "b50_c60_low_k10",
+  "b50_c60_central_k00",
+  "b50_c60_central_k10",
+  "b50_c60_high_k00",
+  "b50_c60_high_k10",
+  "b50_c75_low_k00",
+  "b50_c75_low_k10",
+  "b50_c75_central_k00",
+  "b50_c75_central_k10",
+  "b50_c75_high_k00",
+  "b50_c75_high_k10",
+  "b50_c90_low_k00",
+  "b50_c90_low_k10",
+  "b50_c90_central_k00",
+  "b50_c90_central_k10",
+  "b50_c90_high_k00",
+  "b50_c90_high_k10",
+  "b60_c30_low_k00",
+  "b60_c30_low_k10",
+  "b60_c30_central_k00",
+  "b60_c30_central_k10",
+  "b60_c30_high_k00",
+  "b60_c30_high_k10",
+  "b60_c45_low_k00",
+  "b60_c45_low_k10",
+  "b60_c45_central_k00",
+  "b60_c45_central_k10",
+  "b60_c45_high_k00",
+  "b60_c45_high_k10",
+  "b60_c60_low_k00",
+  "b60_c60_low_k10",
+  "b60_c60_central_k00",
+  "b60_c60_central_k10",
+  "b60_c60_high_k00",
+  "b60_c60_high_k10",
+  "b60_c75_low_k00",
+  "b60_c75_low_k10",
+  "b60_c75_central_k00",
+  "b60_c75_central_k10",
+  "b60_c75_high_k00",
+  "b60_c75_high_k10",
+  "b60_c90_low_k00",
+  "b60_c90_low_k10",
+  "b60_c90_central_k00",
+  "b60_c90_central_k10",
+  "b60_c90_high_k00",
+  "b60_c90_high_k10",
+  "b70_c30_low_k00",
+  "b70_c30_low_k10",
+  "b70_c30_central_k00",
+  "b70_c30_central_k10",
+  "b70_c30_high_k00",
+  "b70_c30_high_k10",
+  "b70_c45_low_k00",
+  "b70_c45_low_k10",
+  "b70_c45_central_k00",
+  "b70_c45_central_k10",
+  "b70_c45_high_k00",
+  "b70_c45_high_k10",
+  "b70_c60_low_k00",
+  "b70_c60_low_k10",
+  "b70_c60_central_k00",
+  "b70_c60_central_k10",
+  "b70_c60_high_k00",
+  "b70_c60_high_k10",
+  "b70_c75_low_k00",
+  "b70_c75_low_k10",
+  "b70_c75_central_k00",
+  "b70_c75_central_k10",
+  "b70_c75_high_k00",
+  "b70_c75_high_k10",
+  "b70_c90_low_k00",
+  "b70_c90_low_k10",
+  "b70_c90_central_k00",
+  "b70_c90_central_k10",
+  "b70_c90_high_k00",
+  "b70_c90_high_k10"
+ ],
+ "baseline": {
+  "features": {
+   "forest_lowland": 0.1691,
+   "forest_hill": 0.5967,
+   "forest_montane": 0.8442,
+   "forest_riparian": 0.3189,
+   "helmeted_hornbill": 0.562,
+   "rhinoceros_hornbill": 0.516,
+   "abbotts_gibbon": 0.5565,
+   "sunda_pangolin": 0.5224,
+   "clouded_leopard": 0.5139,
+   "sun_bear": 0.5126,
+   "bearded_pig": 0.4975,
+   "carbon": 0.3729
+  },
+  "livelihood_retained_share": 0.8954
+ },
+ "layers": [
+  {
+   "id": "terrain",
+   "title": "Terrain (Copernicus DEM)",
+   "group": "Context",
+   "legend": [
+    [
+     0.0,
+     "#000000"
+    ],
+    [
+     340.0,
+     "#225e7c"
+    ],
+    [
+     680.0,
+     "#3e915b"
+    ],
+    [
+     1020.0,
+     "#8eac56"
+    ],
+    [
+     1360.0,
+     "#c4a46f"
+    ],
+    [
+     1700.0,
+     "#fdfbfb"
+    ]
+   ],
+   "unit": "m",
+   "note": ""
+  },
+  {
+   "id": "forest_change",
+   "title": "Forest change (Hansen GFC 2000-2024)",
+   "group": "Context",
+   "legend": [
+    [
+     "Forest 2024",
+     "#226e34"
+    ],
+    [
+     "Lost 2001-14",
+     "#f0a03c"
+    ],
+    [
+     "Lost 2015-24",
+     "#d62728"
+    ],
+    [
+     "Non-forest 2000",
+     "#e6dcbe"
+    ]
+   ],
+   "unit": "",
+   "note": "categorical"
+  },
+  {
+   "id": "carbon",
+   "title": "Above-ground carbon (ESA CCI Biomass 2024)",
+   "group": "Context",
+   "legend": [
+    [
+     0.0,
+     "#ffffe5"
+    ],
+    [
+     40.0,
+     "#e5f5ac"
+    ],
+    [
+     80.0,
+     "#a2d88a"
+    ],
+    [
+     120.0,
+     "#4cb063"
+    ],
+    [
+     160.0,
+     "#15793e"
+    ],
+    [
+     200.0,
+     "#004529"
+    ]
+   ],
+   "unit": "tC/ha",
+   "note": ""
+  },
+  {
+   "id": "condition",
+   "title": "Habitat condition (forest x connectivity x BII)",
+   "group": "Context",
+   "legend": [
+    [
+     0.0,
+     "#440154"
+    ],
+    [
+     0.2,
+     "#414487"
+    ],
+    [
+     0.4,
+     "#2a788e"
+    ],
+    [
+     0.6,
+     "#22a884"
+    ],
+    [
+     0.8,
+     "#7ad151"
+    ],
+    [
+     1.0,
+     "#fde725"
+    ]
+   ],
+   "unit": "",
+   "note": ""
+  },
+  {
+   "id": "connectivity",
+   "title": "Structural connectivity (forest within 2 km)",
+   "group": "Context",
+   "legend": [
+    [
+     0.0,
+     "#00224e"
+    ],
+    [
+     0.2,
+     "#35456c"
+    ],
+    [
+     0.4,
+     "#666970"
+    ],
+    [
+     0.6,
+     "#948e77"
+    ],
+    [
+     0.8,
+     "#c8b866"
+    ],
+    [
+     1.0,
+     "#fee838"
+    ]
+   ],
+   "unit": "",
+   "note": ""
+  },
+  {
+   "id": "travel_time",
+   "title": "Travel time from settlements",
+   "group": "Context",
+   "legend": [
+    [
+     0.0,
+     "#fcfdbf"
+    ],
+    [
+     1.6,
+     "#fe9f6d"
+    ],
+    [
+     3.2,
+     "#de4968"
+    ],
+    [
+     4.8,
+     "#8c2981"
+    ],
+    [
+     6.4,
+     "#3b0f70"
+    ],
+    [
+     8.0,
+     "#000004"
+    ]
+   ],
+   "unit": "h",
+   "note": ""
+  },
+  {
+   "id": "livelihood",
+   "title": "Livelihood opportunity index",
+   "group": "Context",
+   "legend": [
+    [
+     0.0,
+     "#ffffe5"
+    ],
+    [
+     0.16,
+     "#feeba2"
+    ],
+    [
+     0.32,
+     "#febb47"
+    ],
+    [
+     0.48,
+     "#f07818"
+    ],
+    [
+     0.64,
+     "#b84203"
+    ],
+    [
+     0.8,
+     "#662506"
+    ]
+   ],
+   "unit": "",
+   "note": ""
+  },
+  {
+   "id": "feat_forest_lowland",
+   "title": "Lowland forest (<300 m)",
+   "group": "Biodiversity features",
+   "legend": [
+    [
+     0.0,
+     "#fff7fb"
+    ],
+    [
+     0.2,
+     "#dbd8ea"
+    ],
+    [
+     0.4,
+     "#99b9d9"
+    ],
+    [
+     0.6,
+     "#4095c3"
+    ],
+    [
+     0.8,
+     "#027976"
+    ],
+    [
+     1.0,
+     "#014636"
+    ]
+   ],
+   "unit": "",
+   "note": ""
+  },
+  {
+   "id": "feat_forest_hill",
+   "title": "Hill forest (300-900 m)",
+   "group": "Biodiversity features",
+   "legend": [
+    [
+     0.0,
+     "#fff7fb"
+    ],
+    [
+     0.2,
+     "#dbd8ea"
+    ],
+    [
+     0.4,
+     "#99b9d9"
+    ],
+    [
+     0.6,
+     "#4095c3"
+    ],
+    [
+     0.8,
+     "#027976"
+    ],
+    [
+     1.0,
+     "#014636"
+    ]
+   ],
+   "unit": "",
+   "note": ""
+  },
+  {
+   "id": "feat_forest_montane",
+   "title": "Upper hill & montane forest (>900 m)",
+   "group": "Biodiversity features",
+   "legend": [
+    [
+     0.0,
+     "#fff7fb"
+    ],
+    [
+     0.2,
+     "#dbd8ea"
+    ],
+    [
+     0.4,
+     "#99b9d9"
+    ],
+    [
+     0.6,
+     "#4095c3"
+    ],
+    [
+     0.8,
+     "#027976"
+    ],
+    [
+     1.0,
+     "#014636"
+    ]
+   ],
+   "unit": "",
+   "note": ""
+  },
+  {
+   "id": "feat_forest_riparian",
+   "title": "Riparian forest (<100 m from rivers)",
+   "group": "Biodiversity features",
+   "legend": [
+    [
+     0.0,
+     "#fff7fb"
+    ],
+    [
+     0.2,
+     "#dbd8ea"
+    ],
+    [
+     0.4,
+     "#99b9d9"
+    ],
+    [
+     0.6,
+     "#4095c3"
+    ],
+    [
+     0.8,
+     "#027976"
+    ],
+    [
+     1.0,
+     "#014636"
+    ]
+   ],
+   "unit": "",
+   "note": ""
+  },
+  {
+   "id": "feat_helmeted_hornbill",
+   "title": "Helmeted hornbill (Rhinoplax vigil)",
+   "group": "Biodiversity features",
+   "legend": [
+    [
+     0.0,
+     "#fff7fb"
+    ],
+    [
+     0.2,
+     "#dbd8ea"
+    ],
+    [
+     0.4,
+     "#99b9d9"
+    ],
+    [
+     0.6,
+     "#4095c3"
+    ],
+    [
+     0.8,
+     "#027976"
+    ],
+    [
+     1.0,
+     "#014636"
+    ]
+   ],
+   "unit": "",
+   "note": ""
+  },
+  {
+   "id": "feat_rhinoceros_hornbill",
+   "title": "Rhinoceros hornbill (Buceros rhinoceros)",
+   "group": "Biodiversity features",
+   "legend": [
+    [
+     0.0,
+     "#fff7fb"
+    ],
+    [
+     0.2,
+     "#dbd8ea"
+    ],
+    [
+     0.4,
+     "#99b9d9"
+    ],
+    [
+     0.6,
+     "#4095c3"
+    ],
+    [
+     0.8,
+     "#027976"
+    ],
+    [
+     1.0,
+     "#014636"
+    ]
+   ],
+   "unit": "",
+   "note": ""
+  },
+  {
+   "id": "feat_abbotts_gibbon",
+   "title": "Abbott's grey gibbon (Hylobates abbotti)",
+   "group": "Biodiversity features",
+   "legend": [
+    [
+     0.0,
+     "#fff7fb"
+    ],
+    [
+     0.2,
+     "#dbd8ea"
+    ],
+    [
+     0.4,
+     "#99b9d9"
+    ],
+    [
+     0.6,
+     "#4095c3"
+    ],
+    [
+     0.8,
+     "#027976"
+    ],
+    [
+     1.0,
+     "#014636"
+    ]
+   ],
+   "unit": "",
+   "note": ""
+  },
+  {
+   "id": "feat_sunda_pangolin",
+   "title": "Sunda pangolin (Manis javanica)",
+   "group": "Biodiversity features",
+   "legend": [
+    [
+     0.0,
+     "#fff7fb"
+    ],
+    [
+     0.2,
+     "#dbd8ea"
+    ],
+    [
+     0.4,
+     "#99b9d9"
+    ],
+    [
+     0.6,
+     "#4095c3"
+    ],
+    [
+     0.8,
+     "#027976"
+    ],
+    [
+     1.0,
+     "#014636"
+    ]
+   ],
+   "unit": "",
+   "note": ""
+  },
+  {
+   "id": "feat_clouded_leopard",
+   "title": "Sunda clouded leopard (Neofelis diardi)",
+   "group": "Biodiversity features",
+   "legend": [
+    [
+     0.0,
+     "#fff7fb"
+    ],
+    [
+     0.2,
+     "#dbd8ea"
+    ],
+    [
+     0.4,
+     "#99b9d9"
+    ],
+    [
+     0.6,
+     "#4095c3"
+    ],
+    [
+     0.8,
+     "#027976"
+    ],
+    [
+     1.0,
+     "#014636"
+    ]
+   ],
+   "unit": "",
+   "note": ""
+  },
+  {
+   "id": "feat_sun_bear",
+   "title": "Sun bear (Helarctos malayanus)",
+   "group": "Biodiversity features",
+   "legend": [
+    [
+     0.0,
+     "#fff7fb"
+    ],
+    [
+     0.2,
+     "#dbd8ea"
+    ],
+    [
+     0.4,
+     "#99b9d9"
+    ],
+    [
+     0.6,
+     "#4095c3"
+    ],
+    [
+     0.8,
+     "#027976"
+    ],
+    [
+     1.0,
+     "#014636"
+    ]
+   ],
+   "unit": "",
+   "note": ""
+  },
+  {
+   "id": "feat_bearded_pig",
+   "title": "Bornean bearded pig (Sus barbatus)",
+   "group": "Biodiversity features",
+   "legend": [
+    [
+     0.0,
+     "#fff7fb"
+    ],
+    [
+     0.2,
+     "#dbd8ea"
+    ],
+    [
+     0.4,
+     "#99b9d9"
+    ],
+    [
+     0.6,
+     "#4095c3"
+    ],
+    [
+     0.8,
+     "#027976"
+    ],
+    [
+     1.0,
+     "#014636"
+    ]
+   ],
+   "unit": "",
+   "note": ""
+  }
+ ],
+ "run": {
+  "fingerprint": "ba38eb37d63302fa",
+  "n_scenarios": 150,
+  "beta_ref": 2.667269706726074,
+  "highs_version": "1.15.1",
+  "max_gap": 0.008340999927993678,
+  "total_runtime_s": 509.18999999999994
+ },
+ "livelihood_total": 53232.7,
+ "species_settings": {
+  "agb_ref": 250,
+  "hunting_tau_h": 1.5,
+  "elevation_soft_margin_m": 200,
+  "connectivity_radius_m": 2000,
+  "stream_min_km2": 10
+ }
+}

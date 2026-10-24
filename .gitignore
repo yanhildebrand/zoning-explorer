@@ -1,0 +1,24 @@
+# data caches (re-created by `make data`)
+data/raw/
+data/interim/
+*.part
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+# R
+.Rhistory
+.RData
+.Rproj.user/
+renv/library/
+renv/staging/
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# copied from docs/ by `zx methods` / the Pages workflow
+app/methods.pdf

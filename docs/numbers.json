@@ -1,0 +1,128 @@
+{
+  "region_area_ha": 293523,
+  "core_area_ha": 91817,
+  "regencies": [
+    "Bengkayang",
+    "Landak",
+    "Sanggau"
+  ],
+  "n_pu": 11730,
+  "n_locked_P": 3662,
+  "n_edges": 23169,
+  "n_scenarios": 150,
+  "n_bio_features": 11,
+  "carbon_total_Mt": 31.6,
+  "forest_loss_share_2001_2024": 0.303,
+  "core_share": {
+    "forest_lowland": 0.169,
+    "forest_hill": 0.597,
+    "forest_montane": 0.844,
+    "forest_riparian": 0.319,
+    "helmeted_hornbill": 0.562,
+    "rhinoceros_hornbill": 0.516,
+    "abbotts_gibbon": 0.557,
+    "sunda_pangolin": 0.522,
+    "clouded_leopard": 0.514,
+    "sun_bear": 0.513,
+    "bearded_pig": 0.498,
+    "carbon": 0.373
+  },
+  "baseline_livelihood": 0.895,
+  "livelihood_range": [
+    0.51,
+    0.885
+  ],
+  "examples": {
+    "b30_c30_central_k10": {
+      "livelihood_retained_share": 0.885,
+      "carbon_secured_share": 0.426,
+      "biodiversity_secured_mean": 0.569,
+      "area_P_ha": 104376.0,
+      "area_A_ha": 38.0,
+      "secured_largest_patch_share": 0.945
+    },
+    "b50_c60_central_k10": {
+      "livelihood_retained_share": 0.83,
+      "carbon_secured_share": 0.6,
+      "biodiversity_secured_mean": 0.731,
+      "area_P_ha": 139554.0,
+      "area_A_ha": 11047.0,
+      "secured_largest_patch_share": 0.873
+    },
+    "b70_c90_central_k10": {
+      "livelihood_retained_share": 0.548,
+      "carbon_secured_share": 0.9,
+      "biodiversity_secured_mean": 0.899,
+      "area_P_ha": 186888.0,
+      "area_A_ha": 71991.0,
+      "secured_largest_patch_share": 0.993
+    },
+    "b70_c90_low_k10": {
+      "livelihood_retained_share": 0.51,
+      "carbon_secured_share": 0.9,
+      "biodiversity_secured_mean": 0.925,
+      "area_P_ha": 224537.0,
+      "area_A_ha": 21980.0,
+      "secured_largest_patch_share": 0.991
+    },
+    "b70_c90_high_k10": {
+      "livelihood_retained_share": 0.625,
+      "carbon_secured_share": 0.9,
+      "biodiversity_secured_mean": 0.863,
+      "area_P_ha": 130964.0,
+      "area_A_ha": 123102.0,
+      "secured_largest_patch_share": 0.991
+    }
+  },
+  "edge_reduction_connectivity": 0.433,
+  "solver": {
+    "highs": "1.15.1",
+    "max_gap": 0.0083,
+    "total_runtime_s": 509,
+    "median_runtime_s": 2.6
+  },
+  "gbif": [
+    {
+      "species": "Helmeted hornbill",
+      "gbif_records_borneo": 68,
+      "records_within_100km": 0,
+      "nearest_record_km": 571.6
+    },
+    {
+      "species": "Rhinoceros hornbill",
+      "gbif_records_borneo": 12285,
+      "records_within_100km": 44,
+      "nearest_record_km": 9.2
+    },
+    {
+      "species": "Abbott's grey gibbon",
+      "gbif_records_borneo": 28,
+      "records_within_100km": 5,
+      "nearest_record_km": 51.6
+    },
+    {
+      "species": "Sunda pangolin",
+      "gbif_records_borneo": 128,
+      "records_within_100km": 4,
+      "nearest_record_km": 38.4
+    },
+    {
+      "species": "Sunda clouded leopard",
+      "gbif_records_borneo": 51,
+      "records_within_100km": 0,
+      "nearest_record_km": 357.2
+    },
+    {
+      "species": "Sun bear",
+      "gbif_records_borneo": 91,
+      "records_within_100km": 0,
+      "nearest_record_km": 258.9
+    },
+    {
+      "species": "Bornean bearded pig",
+      "gbif_records_borneo": 704,
+      "records_within_100km": 161,
+      "nearest_record_km": 61.9
+    }
+  ]
+}

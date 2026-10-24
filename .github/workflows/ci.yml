@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Install locked environment
+        run: uv sync --locked --all-groups
+      - name: Lint
+        run: |
+          uv run ruff check src tests
+          uv run ruff format --check src tests
+      - name: Tests (solver vs brute force, layers, re-solve of committed scenarios, app data)
+        run: uv run pytest -v
+      - name: Build methods note
+        run: uv run zx methods
+      - uses: actions/upload-artifact@v4
+        with:
+          name: methods-pdf
+          path: docs/methods.pdf
