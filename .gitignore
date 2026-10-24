@@ -22,3 +22,5 @@ Thumbs.db
 
 # copied from docs/ by `zx methods` / the Pages workflow
 app/methods.pdf
+# machine-specific settings (e.g. rscript, r_libs for `zx crosscheck`)
+config/local.yaml

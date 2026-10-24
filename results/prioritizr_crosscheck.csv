@@ -1,0 +1,7 @@
+id,objective_python,objective_prioritizr,rel_diff,pu_zone_agreement,status_python,status_prioritizr,runtime_python_s,runtime_prioritizr_s
+b30_c30_central_k00,8096.3,8096.3,9.20368e-12,1,Optimal,Optimal,2.79,2.07
+b40_c75_low_k00,16809.3,16809.3,5.06806e-12,1,Optimal,Optimal,1.32,0.88
+b50_c60_central_k00,11561.3,11561.3,6.56004e-12,1,Optimal,Optimal,0.89,0.28
+b60_c45_high_k00,13602.7,13602.7,5.02114e-12,1,Optimal,Optimal,1.98,0.46
+b70_c60_central_k00,18501,18501,5.66414e-12,1,Optimal,Optimal,1.31,0.51
+b70_c90_low_k00,30259.1,30259.1,4.30127e-12,1,Optimal,Optimal,1.48,0.64

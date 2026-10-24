@@ -4,7 +4,7 @@ UV    ?= uv
 FLAGS := $(if $(FORCE),--force,)
 ZX     = $(UV) run zx
 
-.PHONY: all setup aoi data layers check problem solve app figures methods test lint serve clean distclean
+.PHONY: all setup aoi data layers check problem solve app figures methods crosscheck test lint serve clean distclean
 
 all: setup                ## run the whole pipeline end to end
 	$(ZX) all $(FLAGS)
@@ -21,6 +21,7 @@ solve:   ; $(ZX) solve $(FLAGS)      ## all scenarios (HiGHS)
 app:     ; $(ZX) export $(FLAGS)     ## web-app data in app/data
 figures: ; $(ZX) figures             ## docs/figures + docs/numbers.json
 methods: ; $(ZX) methods             ## docs/methods.pdf (Typst)
+crosscheck: ; $(ZX) crosscheck       ## optional: compare with prioritizr (needs R)
 
 test:                     ## lint + tests
 	$(UV) run ruff check src tests

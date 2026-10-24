@@ -62,7 +62,10 @@ unit is assigned to one zone. Each feature *f* must reach its target, counting
 is the livelihood opportunity forgone plus a zone-boundary penalty; P|C edges cost twice as
 much as P|A or A|C edges, which rewards buffered protection cores. It is solved exactly as a
 mixed-integer programme with [HiGHS](https://highs.dev) (all 150 plans within 0.9 % of
-optimal, ~2.6 s each). Full details are in the [methods note](docs/methods.pdf) and
+optimal, ~2.6 s each). Six scenarios re-solved in R with **prioritizr 9.0.1** give
+identical objectives and identical zonings
+([`results/prioritizr_crosscheck.csv`](results/prioritizr_crosscheck.csv)); the cross-check
+script is [`R/prioritizr_crosscheck.R`](R/prioritizr_crosscheck.R). Full details are in the [methods note](docs/methods.pdf) and
 [`src/zoning/solver.py`](src/zoning/solver.py).
 
 **Scenario axes:**
@@ -113,12 +116,15 @@ make serve           # explorer at http://localhost:8000
 | `figures` | Figures and `docs/numbers.json` |
 | `methods` | Typst → `docs/methods.pdf` |
 
-Use `--force` to rebuild a stage. The study area, zones, features and scenario grid are plain
+Use `--force` to rebuild a stage. The optional `zx crosscheck` stage compares the solver with
+prioritizr; it needs R with `prioritizr`, `highs` and `tibble`. Rscript is found on PATH, via
+`ZX_RSCRIPT`, or via an uncommitted `config/local.yaml` with `rscript:` and `r_libs:` keys. The study area, zones, features and scenario grid are plain
 YAML in [`config/`](config). Pointing `config/study_area.yaml` at another landscape re-runs
 everything there.
 
 ```
 config/        study area, zones, features/species rules, scenario grid
+R/             prioritizr cross-check (reference formulation in R)
 src/zoning/    pipeline package (sources, layers, hydrology, accessibility, species,
                problem, solver, scenarios, metrics, export, figures, cli)
 app/           static explorer (index.html, app.js, style.css) + generated data/
@@ -141,8 +147,9 @@ tests/         pytest suite
 - a re-solve of committed scenarios against the stored results
 - consistency of the app data
 
-GitHub Actions runs the same suite and builds the methods PDF. A second workflow deploys `app/`
-to GitHub Pages.
+GitHub Actions runs the same suite and builds the methods PDF. A second CI job installs R and
+prioritizr and requires the cross-check to match. A separate workflow deploys `app/` to GitHub
+Pages.
 
 ## Limitations
 

@@ -90,8 +90,8 @@ Multi-zone **minimum-set** problem (Marxan-with-Zones / prioritizr style):
 
 **Solver:** prioritizr with HiGHS if R is approved. Otherwise the same integer programme in
 Python (highspy), with prioritizr cited as the reference formulation.
-*Outcome:* R was not installed and the question went unanswered, so the build uses
-Python + HiGHS (see REPORT.md).
+*Outcome:* the build uses Python + HiGHS. After Jan approved an R install, prioritizr 9.0.1
+was added as a cross-check; it gives identical solutions (see REPORT.md).
 
 ## Scenarios (150)
 

@@ -324,5 +324,8 @@ def numbers(prob, df: pd.DataFrame, meta: dict, baseline: dict) -> dict:
             ["species", "gbif_records_borneo", "records_within_100km", "nearest_record_km"]
         ].to_dict(orient="records"),
     }
+    cc = config.RESULTS / "prioritizr_crosscheck.json"
+    if cc.exists():
+        out["crosscheck"] = json.loads(cc.read_text(encoding="utf-8"))
     (config.ROOT / "docs" / "numbers.json").write_text(json.dumps(out, indent=2), encoding="utf-8")
     return out

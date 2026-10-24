@@ -13,6 +13,7 @@ waits for Jan's OK.*
 | Derived layers | `layers.py`, `accessibility.py`, `hydrology.py` | Connectivity (2 km), condition, travel time (Tobler + roads), DEM streams (priority-flood + D8), livelihood opportunity |
 | Biodiversity features | `species.py`, `config/features.yaml` | 4 forest types and 7 indicator species, with a GBIF plausibility check (`results/gbif_check.csv`) |
 | Zoning optimisation | `problem.py`, `solver.py` | Multi-zone min-set MILP (prioritizr / Marxan-with-Zones formulation), HiGHS 1.15, 11,730 PUs of 25 ha |
+| prioritizr cross-check | `R/prioritizr_crosscheck.R`, `src/zoning/crosscheck.py`, `results/prioritizr_crosscheck.csv` | Six scenarios: prioritizr 9.0.1 and the Python solver give identical objectives (relative difference ~1e-11) and identical zonings |
 | Scenarios | `results/scenarios.csv`, `results/zones.parquet` | 150 plans (5 × 5 × 3 × 2), all optimal within 0.83 %, 111 s wall time |
 | Explorer app | `app/` | MapLibre, no server, 3 MB of data. Sliders, shareable URLs, protection-frequency map, 18 data layers, PU pop-ups, trade-off chart, feature bars. Checked on desktop and phone widths with no console errors |
 | Engineering | `pyproject.toml`, `uv.lock`, `Makefile`, `.github/workflows/` | 26 tests (solver vs brute force, re-solve of committed results, geometry, hydrology, app data), ruff, CI, Pages deploy |
@@ -53,6 +54,8 @@ waits for Jan's OK.*
   OSM and GBIF are live sources, so later rebuilds can drift slightly; download dates are in
   `data/manifest.json`.
 - **Tests and lint.** 26 tests pass, and ruff lint and format checks are clean.
+- **prioritizr.** prioritizr 9.0.1 reproduces six connectivity-off scenarios exactly: same
+  objective to ~1e-11 relative, 100 % identical zonings.
 - **Methods note.** Compiles to exactly 2 pages.
 - **Explorer.** Checked in a browser at desktop and phone widths, in light and dark mode:
   sliders, chart click-to-select, layer switching, pop-ups and shareable URLs all work, with
@@ -60,12 +63,17 @@ waits for Jan's OK.*
 
 ## Decisions and deviations from the brief
 
-- **Solver: Python + HiGHS (highspy), not prioritizr.** R is not installed. I asked once
-  (via the parent session) whether to install it and got no reply, so I followed the brief's
-  fallback. The formulation is the prioritizr / Marxan-with-Zones one, written out in
-  `solver.py` and the methods note, and the solver is verified against brute force. If R is
-  approved later, a `prioritizr` cross-check script (same planning-unit table, compare
-  objective values) is a ~1 hour add-on.
+- **Solver: Python + HiGHS (highspy), cross-checked against prioritizr.** The main pipeline
+  stays single-language, which keeps CI and Windows setup simple. Jan then approved an R
+  install ("yes, but please install to D:\Programs"). R 4.5.3 was installed per-user, without
+  admin rights, to `D:\Programs\R\R-4.5.3`. The installer was the official CRAN one, checked
+  against the winget SHA-256 and its signature; winget itself only offers a machine-wide
+  installer. Its only registry writes are its own `HKCU\Software\R-core` keys and an
+  uninstall entry. The binary packages prioritizr 9.0.1, highs 1.15.1.1 and terra 1.9.50 are in
+  `D:\Programs\R\library`. `zx crosscheck` re-solves six scenarios without the boundary term in
+  prioritizr; they match exactly. prioritizr's zone boundary penalty is formulated differently
+  from the buffer-weighted edge penalty here, so connectivity-on scenarios are not compared.
+  A CI job repeats the cross-check on Linux.
 - **Targets rather than weights.** The sliders set targets (biodiversity, carbon) plus
   agroforestry compatibility and connectivity. Livelihood is the objective, so every plan is
   efficient: there is no weighted-sum plan that loses on all fronts.
@@ -81,8 +89,7 @@ waits for Jan's OK.*
    so the private email stays out of public history. If your GitHub no-reply address has a
    numeric prefix (`12345+yanhildebrand@…`), update it with
    `git config user.email` and `git commit --amend --reset-author --no-edit` before pushing.
-3. **Optional: install R** for a prioritizr cross-check (see above).
-4. **Read-through.** The species parameters (`config/features.yaml`) and the stand-in framing
+3. **Read-through.** The species parameters (`config/features.yaml`) and the stand-in framing
    should be ones you are comfortable defending in an interview.
 
 ```bash
@@ -105,7 +112,8 @@ gh repo create yanhildebrand/zoning-explorer --public --source . --remote origin
 - **Participatory serious-game mode.** Workshop groups lock or paint zones, and the optimiser
   completes the plan and reports the cost of each choice.
 - **Carbon uncertainty.** Use the CCI SD layer for chance-constrained carbon targets.
-- **prioritizr cross-check** and a small R vignette, for reviewers who live in R.
+- **An R vignette** that builds the same problem with prioritizr, including its own boundary
+  penalties, for reviewers who live in R.
 
 ## Milestones
 

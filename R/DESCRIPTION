@@ -1,0 +1,9 @@
+Package: zoningcrosscheck
+Version: 0.1.0
+Title: prioritizr Cross-Check for the Zoning Explorer
+Description: R dependencies of R/prioritizr_crosscheck.R (used by CI).
+License: MIT
+Imports:
+    prioritizr (>= 8.0.0),
+    highs,
+    tibble

@@ -75,6 +75,12 @@ def stage_methods(args):
     shutil.copyfile(pdf, config.ROOT / "app" / "methods.pdf")  # served next to the app
 
 
+def stage_crosscheck(args):
+    from . import crosscheck
+
+    crosscheck.run()
+
+
 STAGES = {
     "aoi": stage_aoi,
     "download": stage_download,
@@ -85,7 +91,9 @@ STAGES = {
     "export": stage_export,
     "figures": stage_figures,
     "methods": stage_methods,
+    "crosscheck": stage_crosscheck,
 }
+OPTIONAL = {"crosscheck"}  # needs R + prioritizr; not part of `zx all`
 
 
 def main(argv=None):
@@ -100,7 +108,7 @@ def main(argv=None):
         datefmt="%H:%M:%S",
     )
     config.ensure_dirs()
-    todo = list(STAGES) if args.stage == "all" else [args.stage]
+    todo = [s for s in STAGES if s not in OPTIONAL] if args.stage == "all" else [args.stage]
     for name in todo:
         t = time.time()
         logging.getLogger("zx").info("== %s", name)

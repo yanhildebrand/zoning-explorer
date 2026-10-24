@@ -1,0 +1,12 @@
+{
+  "gap": 0.001,
+  "n_scenarios": 6,
+  "max_rel_diff": 9.203684354210577e-12,
+  "min_pu_zone_agreement": 1.0,
+  "versions": [
+    "R 4.5.3",
+    "prioritizr 9.0.1",
+    "highs 1.15.1.1",
+    "highspy (Python) 1.15.1"
+  ]
+}
