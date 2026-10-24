@@ -45,6 +45,19 @@ waits for Jan's OK.*
    optimisation of social-forestry allocation. This project is framed as its zoned,
    landscape-scale complement.
 
+## Verification
+
+- **From-scratch rebuild.** A fresh clone, with all generated outputs deleted, was rebuilt by
+  `uv sync --locked && uv run zx all` in 10 min 19 s (7 min of downloads). It reproduced
+  the planning-unit table and all 150 zonings **identically** to the committed results.
+  OSM and GBIF are live sources, so later rebuilds can drift slightly; download dates are in
+  `data/manifest.json`.
+- **Tests and lint.** 26 tests pass, and ruff lint and format checks are clean.
+- **Methods note.** Compiles to exactly 2 pages.
+- **Explorer.** Checked in a browser at desktop and phone widths, in light and dark mode:
+  sliders, chart click-to-select, layer switching, pop-ups and shareable URLs all work, with
+  no console errors.
+
 ## Decisions and deviations from the brief
 
 - **Solver: Python + HiGHS (highspy), not prioritizr.** R is not installed. I asked once
