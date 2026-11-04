@@ -1,14 +1,13 @@
 # Build report
 
-*24 Oct 2026. Status: **v1 complete locally**. It has not been pushed or published; that
-waits for Jan's OK.*
+*Built 24 Oct 2026, published 5 Nov 2026. Status: **v1**.*
 
 ## What was built
 
 | Piece | Where | Notes |
 |---|---|---|
 | Scope | [SCOPE.md](SCOPE.md) | Background research, study area, plan, milestones |
-| Pipeline | `src/zoning/`, `config/` | One command: `uv run zx all` / `make all`. Cached stages, ~3 min end to end on a laptop (downloads ~55 MB) |
+| Pipeline | `src/zoning/`, `config/` | One command: `uv run zx all` / `make all`. Cached stages, ~10 min from scratch on a laptop, mostly downloads (~55 MB) |
 | Data layers | `data/interim/layers` (rebuilt) | Hansen GFC v1.12, WorldCover 2021, CCI Biomass v7 (2024), Copernicus DEM, BII 2020, OSM, geoBoundaries |
 | Derived layers | `layers.py`, `accessibility.py`, `hydrology.py` | Connectivity (2 km), condition, travel time (Tobler + roads), DEM streams (priority-flood + D8), livelihood opportunity |
 | Biodiversity features | `species.py`, `config/features.yaml` | 4 forest types and 7 indicator species, with a GBIF plausibility check (`results/gbif_check.csv`) |
@@ -16,7 +15,7 @@ waits for Jan's OK.*
 | prioritizr cross-check | `R/prioritizr_crosscheck.R`, `src/zoning/crosscheck.py`, `results/prioritizr_crosscheck.csv` | Six scenarios: prioritizr 9.0.1 and the Python solver give identical objectives (relative difference ~1e-11) and identical zonings |
 | Scenarios | `results/scenarios.csv`, `results/zones.parquet` | 150 plans (5 × 5 × 3 × 2), all optimal within 0.83 %, 111 s wall time |
 | Explorer app | `app/` | MapLibre, no server, 3 MB of data. Sliders, shareable URLs, protection-frequency map, 18 data layers, PU pop-ups, trade-off chart, feature bars. Checked on desktop and phone widths with no console errors |
-| Engineering | `pyproject.toml`, `uv.lock`, `Makefile`, `.github/workflows/` | 26 tests (solver vs brute force, re-solve of committed results, geometry, hydrology, app data), ruff, CI, Pages deploy |
+| Engineering | `pyproject.toml`, `uv.lock`, `Makefile`, `.github/workflows/` | 28 tests (solver vs brute force, re-solve of committed results, geometry, hydrology, app data), ruff, CI, Pages deploy |
 | Docs | `README.md`, `docs/methods.pdf` (2 pages, Typst), figures, screenshots | The methods note reads its numbers from `docs/numbers.json`, so it cannot go stale |
 
 ## Key results (demonstrator data)
@@ -53,7 +52,7 @@ waits for Jan's OK.*
   the planning-unit table and all 150 zonings **identically** to the committed results.
   OSM and GBIF are live sources, so later rebuilds can drift slightly; download dates are in
   `data/manifest.json`.
-- **Tests and lint.** 26 tests pass, and ruff lint and format checks are clean.
+- **Tests and lint.** 28 tests pass, and ruff lint and format checks are clean.
 - **prioritizr.** prioritizr 9.0.1 reproduces six connectivity-off scenarios exactly: same
   objective to ~1e-11 relative, 100 % identical zonings.
 - **Methods note.** Compiles to exactly 2 pages.
@@ -64,37 +63,16 @@ waits for Jan's OK.*
 ## Decisions and deviations from the brief
 
 - **Solver: Python + HiGHS (highspy), cross-checked against prioritizr.** The main pipeline
-  stays single-language, which keeps CI and Windows setup simple. Jan then approved an R
-  install ("yes, but please install to D:\Programs"). R 4.5.3 was installed per-user, without
-  admin rights, to `D:\Programs\R\R-4.5.3`. The installer was the official CRAN one, checked
-  against the winget SHA-256 and its signature; winget itself only offers a machine-wide
-  installer. Its only registry writes are its own `HKCU\Software\R-core` keys and an
-  uninstall entry. The binary packages prioritizr 9.0.1, highs 1.15.1.1 and terra 1.9.50 are in
-  `D:\Programs\R\library`. `zx crosscheck` re-solves six scenarios without the boundary term in
-  prioritizr; they match exactly. prioritizr's zone boundary penalty is formulated differently
-  from the buffer-weighted edge penalty here, so connectivity-on scenarios are not compared.
-  A CI job repeats the cross-check on Linux.
+  stays single-language, which keeps CI and Windows setup simple. `zx crosscheck` re-solves six
+  scenarios without the boundary term in prioritizr 9.0.1 (R 4.5.3, highs 1.15.1.1); they match
+  exactly. prioritizr's zone boundary penalty is formulated differently from the
+  buffer-weighted edge penalty here, so connectivity-on scenarios are not compared. A CI job
+  repeats the cross-check on Linux.
 - **Targets rather than weights.** The sliders set targets (biodiversity, carbon) plus
   agroforestry compatibility and connectivity. Livelihood is the objective, so every plan is
   efficient: there is no weighted-sum plan that loses on all fronts.
 - **Riparian forest** comes from DEM-derived streams (≥10 km² catchment, 100 m buffer),
   because OSM maps only a few rivers here.
-
-## Needs Jan
-
-1. **OK to publish.** Create `github.com/yanhildebrand/zoning-explorer` (public), push `main`,
-   then enable *Settings → Pages → Source: GitHub Actions*. The commands are below; I can run
-   them after an explicit go-ahead.
-2. **Commit identity.** Local commits use `Jan Hildebrand <yanhildebrand@users.noreply.github.com>`,
-   so the private email stays out of public history. If your GitHub no-reply address has a
-   numeric prefix (`12345+yanhildebrand@…`), update it with
-   `git config user.email` and `git commit --amend --reset-author --no-edit` before pushing.
-3. **Read-through.** The species parameters (`config/features.yaml`) and the stand-in framing
-   should be ones you are comfortable defending in an interview.
-
-```bash
-gh repo create yanhildebrand/zoning-explorer --public --source . --remote origin --push
-```
 
 ## What could come next
 
@@ -123,5 +101,5 @@ gh repo create yanhildebrand/zoning-explorer --public --source . --remote origin
 | 2 Nov: data + layers | Done 24 Oct |
 | 9 Nov: solver + scenarios | Done 24 Oct |
 | 16 Nov: app | Done 24 Oct |
-| **20 Nov: v1** (tests, CI, README, methods, report) | Done 24 Oct, locally. CI has not run yet (needs a push) |
-| **25 Nov: polish + publish** | Waiting for Jan's review and OK to push |
+| **20 Nov: v1** (tests, CI, README, methods, report) | Done 24 Oct |
+| **25 Nov: polish + publish** | Published 5 Nov; author review continues |

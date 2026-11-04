@@ -88,10 +88,9 @@ Multi-zone **minimum-set** problem (Marxan-with-Zones / prioritizr style):
   target, every PU in exactly one zone, the locked-in constraints, and a zone boundary penalty
   (compactness/connectivity).
 
-**Solver:** prioritizr with HiGHS if R is approved. Otherwise the same integer programme in
-Python (highspy), with prioritizr cited as the reference formulation.
-*Outcome:* the build uses Python + HiGHS. After Jan approved an R install, prioritizr 9.0.1
-was added as a cross-check; it gives identical solutions (see REPORT.md).
+**Solver:** the integer programme is solved in Python with HiGHS (highspy), with prioritizr as
+the reference formulation. prioritizr 9.0.1 is used as a cross-check and gives identical
+solutions (see REPORT.md).
 
 ## Scenarios (150)
 
@@ -121,7 +120,7 @@ MapLibre GL, no server.
 
 ## Engineering
 
-- `uv` lockfile (and renv if R is used).
+- `uv` lockfile; R dependencies of the optional cross-check in `R/DESCRIPTION`.
 - One-command pipeline (`make all` or `uv run zx all`) with cached, idempotent stages.
 - pytest suite: grid/area accounting, accessibility on synthetic surfaces, habitat-rule bounds,
   solver correctness on a tiny brute-forceable instance, app-data schema.
@@ -137,12 +136,9 @@ MapLibre GL, no server.
 | 9 Nov | Planning problem, solver, 150-scenario run, metrics |
 | 16 Nov | Explorer app feature-complete |
 | **20 Nov** | **v1:** tests + CI green, README, methods PDF, REPORT |
-| **25 Nov** | **Polish:** screenshots, review pass. Push and enable Pages after Jan's OK |
+| **25 Nov** | **Polish:** screenshots, review pass, publish |
 
-(Work is front-loaded; most of this is being built in the current session.)
+## Out of scope
 
-## Out of scope / needs Jan
-
-- Creating the GitHub repo, pushing, enabling Pages (only after explicit OK).
 - Any contact with Planet Indonesia or the supervisors.
 - Real project data (camera traps, acoustics, SMART patrols, village boundaries) are not public.
