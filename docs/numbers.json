@@ -12,74 +12,99 @@
   "n_scenarios": 150,
   "n_bio_features": 11,
   "carbon_total_Mt": 31.6,
-  "forest_loss_share_2001_2024": 0.303,
+  "forest_loss_share_2001_2024": 0.303356,
   "core_share": {
-    "forest_lowland": 0.169,
-    "forest_hill": 0.597,
-    "forest_montane": 0.844,
-    "forest_riparian": 0.319,
-    "helmeted_hornbill": 0.562,
-    "rhinoceros_hornbill": 0.516,
-    "abbotts_gibbon": 0.557,
-    "sunda_pangolin": 0.522,
-    "clouded_leopard": 0.514,
-    "sun_bear": 0.513,
-    "bearded_pig": 0.498,
-    "carbon": 0.373
+    "forest_lowland": 0.16906,
+    "forest_hill": 0.596719,
+    "forest_montane": 0.8442,
+    "forest_riparian": 0.318878,
+    "helmeted_hornbill": 0.56196,
+    "rhinoceros_hornbill": 0.51598,
+    "abbotts_gibbon": 0.556513,
+    "sunda_pangolin": 0.522366,
+    "clouded_leopard": 0.513909,
+    "sun_bear": 0.512579,
+    "bearded_pig": 0.497525,
+    "carbon": 0.372922
   },
-  "baseline_livelihood": 0.895,
+  "baseline_livelihood": 0.895354,
   "livelihood_range": [
-    0.51,
-    0.885
+    0.510453,
+    0.885279
   ],
   "examples": {
     "b30_c30_central_k10": {
-      "livelihood_retained_share": 0.885,
-      "carbon_secured_share": 0.426,
-      "biodiversity_secured_mean": 0.569,
+      "livelihood_retained_share": 0.884799,
+      "carbon_secured_share": 0.426003,
+      "biodiversity_secured_mean": 0.569293,
       "area_P_ha": 104376.0,
       "area_A_ha": 38.0,
-      "secured_largest_patch_share": 0.945
+      "secured_largest_patch_share": 0.945002
     },
     "b50_c60_central_k10": {
-      "livelihood_retained_share": 0.83,
-      "carbon_secured_share": 0.6,
-      "biodiversity_secured_mean": 0.731,
+      "livelihood_retained_share": 0.830226,
+      "carbon_secured_share": 0.600372,
+      "biodiversity_secured_mean": 0.731254,
       "area_P_ha": 139554.0,
       "area_A_ha": 11047.0,
-      "secured_largest_patch_share": 0.873
+      "secured_largest_patch_share": 0.872598
     },
     "b70_c90_central_k10": {
-      "livelihood_retained_share": 0.548,
-      "carbon_secured_share": 0.9,
-      "biodiversity_secured_mean": 0.899,
+      "livelihood_retained_share": 0.547701,
+      "carbon_secured_share": 0.900004,
+      "biodiversity_secured_mean": 0.898766,
       "area_P_ha": 186888.0,
       "area_A_ha": 71991.0,
-      "secured_largest_patch_share": 0.993
+      "secured_largest_patch_share": 0.99327
     },
     "b70_c90_low_k10": {
-      "livelihood_retained_share": 0.51,
-      "carbon_secured_share": 0.9,
-      "biodiversity_secured_mean": 0.925,
+      "livelihood_retained_share": 0.510453,
+      "carbon_secured_share": 0.900004,
+      "biodiversity_secured_mean": 0.925006,
       "area_P_ha": 224537.0,
       "area_A_ha": 21980.0,
-      "secured_largest_patch_share": 0.991
+      "secured_largest_patch_share": 0.991011
     },
     "b70_c90_high_k10": {
-      "livelihood_retained_share": 0.625,
-      "carbon_secured_share": 0.9,
-      "biodiversity_secured_mean": 0.863,
+      "livelihood_retained_share": 0.624656,
+      "carbon_secured_share": 0.900205,
+      "biodiversity_secured_mean": 0.863154,
       "area_P_ha": 130964.0,
       "area_A_ha": 123102.0,
-      "secured_largest_patch_share": 0.991
+      "secured_largest_patch_share": 0.991187
     }
   },
-  "edge_reduction_connectivity": 0.433,
+  "edge_reduction_connectivity": 0.433389,
   "solver": {
     "highs": "1.15.1",
     "max_gap": 0.0083,
     "total_runtime_s": 509,
     "median_runtime_s": 2.6
+  },
+  "limitations": {
+    "species_corr_min": 0.982225,
+    "species_corr_mean": 0.993248,
+    "central_plans": 25,
+    "binding_plans": {
+      "forest_lowland": 16,
+      "forest_hill": 3,
+      "forest_montane": 0,
+      "forest_riparian": 13,
+      "helmeted_hornbill": 0,
+      "rhinoceros_hornbill": 0,
+      "abbotts_gibbon": 0,
+      "sunda_pangolin": 0,
+      "clouded_leopard": 0,
+      "sun_bear": 0,
+      "bearded_pig": 0,
+      "carbon": 15
+    },
+    "species_binding_plans": 0,
+    "threat_plan": "b50_c60_central_k10",
+    "recent_loss_new_protection": 0.074686,
+    "recent_loss_community_use": 0.255332,
+    "travel_time_new_protection_h": 2.023986,
+    "travel_time_community_use_h": 0.652222
   },
   "gbif": [
     {

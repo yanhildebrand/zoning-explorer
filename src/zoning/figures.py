@@ -248,11 +248,51 @@ def build(force: bool = False) -> None:
     )
     tradeoff_figure(out / "tradeoff.png", df, baseline)
     frequency_figure(out / "selection_frequency.png", prob, zones)
-    numbers(prob, df, meta, baseline)
+    numbers(prob, df, meta, baseline, zones)
     log.info("figures written to %s", out)
 
 
-def numbers(prob, df: pd.DataFrame, meta: dict, baseline: dict) -> dict:
+# Shares are rounded only where they are displayed. Rounding them here too would round twice
+# (0.6247 -> 0.625 -> 63% instead of 62%).
+SHARE_DIGITS = 6
+# Plan used to show where new protection falls relative to recent forest loss.
+THREAT_PLAN = "b50_c60_central_k10"
+
+
+def limitation_evidence(prob, df: pd.DataFrame, zones: pd.DataFrame) -> dict:
+    """Evidence for the two main limitations stated in the README and methods note."""
+    pu = prob.pu
+    sp = [f["id"] for f in prob.features if f["group"] == "species"]
+    per_ha = pu[sp].div(pu["area_ha"], axis=0).to_numpy()
+    r = np.corrcoef(per_ha.T)[np.triu_indices(len(sp), 1)]
+    central = df[(df.connectivity > 0) & (df.compat == "central")]
+    # a target "binds" when the plan secures no more than 1 percentage point above it
+    binding = {
+        f["id"]: int(((central[f"secured_{f['id']}"] - central[f"target_{f['id']}"]) < 0.01).sum())
+        for f in prob.features
+    }
+    z = zones[THREAT_PLAN].to_numpy()
+    new_p = (z == metrics.P) & (pu["lock"].to_numpy() != "P")
+    comm = z == metrics.C
+
+    def mean(col, mask):
+        return round(float(pu[col][mask].mean()), SHARE_DIGITS)
+
+    return {
+        "species_corr_min": round(float(r.min()), SHARE_DIGITS),
+        "species_corr_mean": round(float(r.mean()), SHARE_DIGITS),
+        "central_plans": int(len(central)),
+        "binding_plans": binding,
+        "species_binding_plans": int(sum(binding[f] for f in sp)),
+        "threat_plan": THREAT_PLAN,
+        "recent_loss_new_protection": mean("loss_2015_2024", new_p),
+        "recent_loss_community_use": mean("loss_2015_2024", comm),
+        "travel_time_new_protection_h": mean("travel_time", new_p),
+        "travel_time_community_use_h": mean("travel_time", comm),
+    }
+
+
+def numbers(prob, df: pd.DataFrame, meta: dict, baseline: dict, zones: pd.DataFrame) -> dict:
     """Key numbers quoted in the methods note and README (``docs/numbers.json``)."""
     L = layers.load(["aoi", "forest2000", "loss_2001_2024"])
     m = L["aoi"] > 0
@@ -265,7 +305,7 @@ def numbers(prob, df: pd.DataFrame, meta: dict, baseline: dict) -> dict:
     def row(sid):
         r = df.set_index("id").loc[sid]
         return {
-            k: round(float(r[k]), 3)
+            k: round(float(r[k]), SHARE_DIGITS)
             for k in (
                 "livelihood_retained_share",
                 "carbon_secured_share",
@@ -288,13 +328,13 @@ def numbers(prob, df: pd.DataFrame, meta: dict, baseline: dict) -> dict:
         "n_bio_features": int(sum(f["group"] != "carbon" for f in prob.features)),
         "carbon_total_Mt": round(float(prob.pu["carbon"].sum()) / 1e6, 1),
         "forest_loss_share_2001_2024": round(
-            float(np.nansum(L["loss_2001_2024"][m]) / np.nansum(L["forest2000"][m])), 3
+            float(np.nansum(L["loss_2001_2024"][m]) / np.nansum(L["forest2000"][m])), SHARE_DIGITS
         ),
-        "core_share": {k: round(float(v), 3) for k, v in core_share.items()},
-        "baseline_livelihood": round(baseline["liv"], 3),
+        "core_share": {k: round(float(v), SHARE_DIGITS) for k, v in core_share.items()},
+        "baseline_livelihood": round(baseline["liv"], SHARE_DIGITS),
         "livelihood_range": [
-            round(float(on.livelihood_retained_share.min()), 3),
-            round(float(on.livelihood_retained_share.max()), 3),
+            round(float(on.livelihood_retained_share.min()), SHARE_DIGITS),
+            round(float(on.livelihood_retained_share.max()), SHARE_DIGITS),
         ],
         "examples": {
             s: row(s)
@@ -312,7 +352,7 @@ def numbers(prob, df: pd.DataFrame, meta: dict, baseline: dict) -> dict:
                 - df[df.connectivity > 0].secured_edge_km.mean()
                 / df[df.connectivity == 0].secured_edge_km.mean()
             ),
-            3,
+            SHARE_DIGITS,
         ),
         "solver": {
             "highs": run["highs_version"],
@@ -320,6 +360,7 @@ def numbers(prob, df: pd.DataFrame, meta: dict, baseline: dict) -> dict:
             "total_runtime_s": round(run["total_runtime_s"]),
             "median_runtime_s": round(float(df.runtime_s.median()), 1),
         },
+        "limitations": limitation_evidence(prob, df, zones),
         "gbif": gb[
             ["species", "gbif_records_borneo", "records_within_100km", "nearest_record_km"]
         ].to_dict(orient="records"),

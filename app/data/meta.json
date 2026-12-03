@@ -412,20 +412,20 @@
  ],
  "baseline": {
   "features": {
-   "forest_lowland": 0.1691,
-   "forest_hill": 0.5967,
+   "forest_lowland": 0.16906,
+   "forest_hill": 0.596719,
    "forest_montane": 0.8442,
-   "forest_riparian": 0.3189,
-   "helmeted_hornbill": 0.562,
-   "rhinoceros_hornbill": 0.516,
-   "abbotts_gibbon": 0.5565,
-   "sunda_pangolin": 0.5224,
-   "clouded_leopard": 0.5139,
-   "sun_bear": 0.5126,
-   "bearded_pig": 0.4975,
-   "carbon": 0.3729
+   "forest_riparian": 0.318878,
+   "helmeted_hornbill": 0.56196,
+   "rhinoceros_hornbill": 0.51598,
+   "abbotts_gibbon": 0.556513,
+   "sunda_pangolin": 0.522366,
+   "clouded_leopard": 0.513909,
+   "sun_bear": 0.512579,
+   "bearded_pig": 0.497525,
+   "carbon": 0.372922
   },
-  "livelihood_retained_share": 0.8954
+  "livelihood_retained_share": 0.895354
  },
  "layers": [
   {

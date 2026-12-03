@@ -37,7 +37,7 @@ anyone move through **150 precomputed plans** with sliders.
   90 % (reserve only) to 83 % at 50 % biodiversity / 60 % carbon targets, and to 55 % at
   70 % / 90 %.
 - **Agroforestry compatibility decides the high-ambition plans.** With a 90 % carbon target,
-  livelihood opportunity kept is 51 % if agroforests retain little biodiversity and 63 % if
+  livelihood opportunity kept is 51 % if agroforests retain little biodiversity and 62 % if
   they retain a lot (then 123 kha go to the agroforestry zone). Measuring this is exactly the
   job of camera-trap and acoustic surveys in agroforests.
 - **Connectivity is cheap.** The boundary penalty cuts zone edge length by 43 % on average
@@ -153,6 +153,20 @@ Pages.
 
 ## Limitations
 
+The first two limitations matter most for interpreting the results.
+
+- **The seven species layers behave as one.** They are built from the same inputs, so their
+  per-hectare values correlate at r ≥ 0.98 across planning units. No species target binds in
+  any of the 25 central-compatibility plans with the connectivity penalty on: lowland forest,
+  riparian forest and carbon drive the plans. The species list shows where occupancy layers
+  would plug in, but it adds little independent information yet. The "biodiversity secured" mean
+  counts that one habitat signal seven times, so read it beside the lowest single feature.
+- **No threat or counterfactual.** Neither costs nor features include deforestation pressure, so
+  protection goes where it is cheap and pressure is low. In the 50 % / 60 % plan, newly
+  protected units had 7.5 % of their area cleared in 2015–24 (Hansen), against 25.5 % in
+  community-use units. They also lie 2.0 h from settlements, against 0.65 h. "Carbon secured" is
+  stock inside restricted zones, not avoided emissions, and hunting pressure does not respond
+  to zoning.
 - **Species layers are rule-based habitat models.** They combine elevation, forest structure,
   connectivity and hunting pressure, with parameters taken from IUCN accounts as expert
   judgement. They are not occupancy models. GBIF illustrates the data gap: no helmeted hornbill

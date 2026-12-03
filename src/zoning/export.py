@@ -188,7 +188,7 @@ def build(force: bool = False) -> None:
 
     # --- scenario table (rounded) and app metadata
     keep_cols = [c for c in summary.columns if c not in ("status", "objective")]
-    recs = json.loads(summary[keep_cols].round(4).to_json(orient="records"))
+    recs = json.loads(summary[keep_cols].round(6).to_json(orient="records"))  # rounded on display
     (out / "scenarios.json").write_text(json.dumps(recs, separators=(",", ":")), encoding="utf-8")
 
     # --- raster layers (100 m grid, transparent outside the planning region)
@@ -287,7 +287,7 @@ def build(force: bool = False) -> None:
 
     base_sec = metrics.secured_amounts(prob, zone0, "central") / prob.amounts().sum(axis=0)
     for f, v in zip(prob.features, base_sec, strict=True):
-        baseline[f["id"]] = round(float(v), 4)
+        baseline[f["id"]] = round(float(v), 6)
     kept = {z: s["livelihood_kept"] for z, s in zc["zones"].items()}
     base_liv = float(
         (pu["livelihood"] * np.where(pu["lock"] == "P", kept["P"], 1.0)).sum()
@@ -342,7 +342,7 @@ def build(force: bool = False) -> None:
             "connectivity": list(sc_cfg["connectivity"].values()),
         },
         "scenario_order": ids,
-        "baseline": {"features": baseline, "livelihood_retained_share": round(base_liv, 4)},
+        "baseline": {"features": baseline, "livelihood_retained_share": round(base_liv, 6)},
         "layers": lay,
         "run": run_info,
         "livelihood_total": round(pmeta["livelihood_total"], 1),

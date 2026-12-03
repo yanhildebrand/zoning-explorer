@@ -24,7 +24,7 @@
   and 32 % of riparian forest, and those two features drive zoning in the village belt.
 - Livelihood opportunity kept ranges from 89 % to 51 % across the plans. A 90 % carbon target
   is the costly constraint.
-- Agroforestry compatibility κ matters most at high ambition: 51 % vs 63 % of livelihood
+- Agroforestry compatibility κ matters most at high ambition: 51 % vs 62 % of livelihood
   opportunity kept. That makes "how much biodiversity do agroforests retain?" the most
   decision-relevant field question, and it is one camera traps and acoustics can answer.
 
@@ -35,12 +35,18 @@
    longest-running forest site, as a stand-in. Changing it is one config file.
 2. **Species layers.** These are rule-based area-of-habitat models whose parameters are expert
    judgement informed by IUCN accounts. They are not fitted. GBIF has almost no nearby records
-   for most of the species.
-3. **Livelihood opportunity.** A biophysical proxy (slope, elevation, travel time, current
+   for most of the species. Because they share inputs, the seven layers correlate at r ≥ 0.98
+   and act as one layer: no species target binds in the 25 central-compatibility plans with
+   the connectivity penalty on.
+3. **Threat.** Nothing in the model represents deforestation pressure or a counterfactual.
+   New protection therefore goes to low-pressure land: 7.5 % of its area was cleared in
+   2015–24, against 25.5 % for community-use land in the 50 % / 60 % plan. "Carbon secured"
+   is stock, not avoided emissions.
+4. **Livelihood opportunity.** A biophysical proxy (slope, elevation, travel time, current
    use), not household data.
-4. **Biomass and forest loss.** ESA CCI uncertainty is large and low biomass is overestimated.
+5. **Biomass and forest loss.** ESA CCI uncertainty is large and low biomass is overestimated.
    Hansen "loss" includes rotation.
-5. **"Existing spatial optimisation plan".** No landscape plan is public. The closest
+6. **"Existing spatial optimisation plan".** No landscape plan is public. The closest
    published work is Struebig et al. (2026, Research Square), a national multi-objective
    optimisation of social-forestry allocation. This project is framed as its zoned,
    landscape-scale complement.
@@ -92,6 +98,14 @@
 - **Carbon uncertainty.** Use the CCI SD layer for chance-constrained carbon targets.
 - **An R vignette** that builds the same problem with prioritizr, including its own boundary
   penalties, for reviewers who live in R.
+
+## Changes since publication
+
+- **3 Dec 2026.** Corrected a double-rounding error: figures were rounded in
+  `docs/numbers.json` and again on display, so 62.47 % showed as 63 %. The app showed 20
+  percentages one point off for the same reason. Exports now keep 6 decimals. The two
+  limitations above (correlated species layers, no threat term) are now stated in the README,
+  the methods note and the app, with their evidence computed in `docs/numbers.json`.
 
 ## Milestones
 
