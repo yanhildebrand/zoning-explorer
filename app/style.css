@@ -140,9 +140,12 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 2px 0; }
 .zonebar span { display: block; height: 100%; }
 .maplegend .use { margin: 6px 0; color: var(--text-2); }
 .maplegend .row + h3, .maplegend .use + h3 { margin-top: 8px; }
-.maplegend .region { margin-top: 8px; }
+.maplegend .region { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 3px 14px; margin-top: 8px; }
+.maplegend .region span { display: flex; align-items: center; gap: 6px; }
 .maplegend .line { width: 18px; height: 0; border-radius: 0; border-top: 2px solid var(--text-2); }
-.maplegend .line.dashed { border-top-style: dashed; margin-left: 10px; }
+.maplegend .line.dashed { border-top-style: dashed; }
+.maplegend .line.road { border-top-width: 1px; opacity: .7; }
+.maplegend .dot { width: 9px; height: 9px; margin: 0 4.5px; border: 1px solid #222; border-radius: 50%; background: #fff; }
 .maplegend .back { margin-top: 8px; width: 100%; padding: 6px 10px; border: 0; border-radius: 8px; background: var(--accent); color: var(--accent-ink); font: inherit; font-weight: 600; cursor: pointer; }
 .overlay { display: flex; align-items: center; gap: 6px; cursor: pointer; }
 .overlay[hidden] { display: none; }

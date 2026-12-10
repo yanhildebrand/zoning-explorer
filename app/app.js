@@ -580,7 +580,8 @@ function legendHTML() {
     h += `<h3>How often each square is protected</h3><div class="ramp" style="background:linear-gradient(90deg,${FREQ_RAMP.join(",")})"></div><div class="rampl"><span>0%</span><span>50%</span><span>100% of plans</span></div>
       <p class="use">Dark squares are protected in almost every plan. In between is where choices matter.</p>`;
   }
-  h += `<div class="row region"><i class="line"></i>Planning region<i class="line dashed"></i>Nature reserve</div>`;
+  h += `<div class="row region"><span><i class="line"></i>Planning region</span><span><i class="line dashed"></i>Nature reserve</span>
+    <span><i class="dot"></i>Village or hamlet</span><span><i class="line road"></i>Road or track</span></div>`;
   if (currentMap() !== "zoning") h += `<button type="button" class="back" data-layer="zoning">← Back to the zoning plan</button>`;
   return h;
 }
