@@ -13,10 +13,10 @@ real project landscape and data. It is not a zoning recommendation.
 ## Background research (public sources only)
 
 - **Planet Indonesia's West Kalimantan sites** ([where we work](https://www.planetindonesia.org/where-we-work)):
-  Gunung Nyiut–Penrissen forest complex (Bengkayang/Landak/Sanggau, on the Sarawak border;
-  ~180,000 ha; Dayak communities; co-management since 2015; Pondok Tagong hornbill station;
+  Gunung Nyiut–Penrissen forest complex (Bengkayang/Landak/Sanggau, on the Sarawak border,
+  ~180,000 ha, Dayak communities, co-management since 2015, Pondok Tagong hornbill station,
   a published carbon analysis of ~150 tC/ha), Gunung Naning protection forest (Schwaner
-  complex, Sekadau), Kubu Raya mangrove village forests (Kubu/Teluk Pakedai; the village forests
+  complex, Sekadau), Kubu Raya mangrove village forests (Kubu/Teluk Pakedai, where the village forests
   are 0.6–17 kha each inside a 317 kha forest-management unit), and the Karimata marine reserve.
 - **The studentship's landscape** ("12 villages, >300,000 ha of forest and agroforestry land") is
   **not publicly delineated**. Of the four sites, the interior forest–agroforestry mosaic around
@@ -109,7 +109,7 @@ Metrics per scenario:
 
 MapLibre GL, no server.
 - **Sliders:** biodiversity target, carbon target, agroforestry compatibility, connectivity.
-  They pick from the precomputed scenarios instantly; all zonings ship in one compact binary.
+  They pick from the precomputed scenarios instantly. All zonings ship in one compact binary.
 - **Map:** zoning on Sentinel-2 cloudless/OSM basemaps, with toggles for land cover, forest loss,
   carbon, condition, travel time, livelihood opportunity and each species layer.
 - **Selection-frequency map:** how often each PU is protected across all scenarios.
@@ -120,12 +120,12 @@ MapLibre GL, no server.
 
 ## Engineering
 
-- `uv` lockfile; R dependencies of the optional cross-check in `R/DESCRIPTION`.
+- `uv` lockfile, with R dependencies of the optional cross-check in `R/DESCRIPTION`.
 - One-command pipeline (`make all` or `uv run zx all`) with cached, idempotent stages.
 - pytest suite: grid/area accounting, accessibility on synthetic surfaces, habitat-rule bounds,
   solver correctness on a tiny brute-forceable instance, app-data schema.
 - GitHub Actions: lint + tests + solver smoke test, plus a Pages deploy workflow.
-- README with screenshots; `docs/methods.pdf` (2 pages, Typst source); `REPORT.md`.
+- README with screenshots, `docs/methods.pdf` (2 pages, Typst source) and `REPORT.md`.
 
 ## Milestones
 

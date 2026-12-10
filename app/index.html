@@ -16,7 +16,7 @@
     })();
   </script>
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <header class="topbar">
@@ -37,20 +37,21 @@
   </header>
 
   <main class="layout">
-    <aside class="panel" aria-label="Scenario controls and results">
+    <div class="side">
+    <aside class="panel left" aria-label="Plans and settings">
       <section class="intro">
         <p>An optimisation model calculated these <strong id="n-scen">150</strong> zoning plans from
-          public data: satellite maps of forest and carbon, elevation, roads and villages. Wildlife
+          public satellite maps of forest and carbon, elevation data, roads and villages. Wildlife
           habitat and <em>livelihood opportunity</em> are estimated from these with simple rules.</p>
         <p>There is one plan per combination of the settings below. Each meets its targets with as
           little loss of livelihood opportunity as possible.</p>
-        <p class="caveat">A demonstrator, not a zoning recommendation; see
+        <p class="caveat">This is a demonstrator, not a zoning recommendation. See the
           <button type="button" class="inline-link" data-open-about>limitations</button>.</p>
       </section>
 
       <section>
-        <h2>All plans: the trade-off</h2>
-        <p class="hint" id="chart-hint">Every dot is a plan; the circled one is on the map. Click a dot to load it. The line varies only the biodiversity target.</p>
+        <h2>All plans and their trade-offs</h2>
+        <p class="hint" id="chart-hint">Every dot is a plan. The circled one is on the map. Click a dot to load it. The line varies only the biodiversity target.</p>
         <div id="chart" class="chart"></div>
         <div class="chart-legend" id="chart-legend"></div>
       </section>
@@ -71,7 +72,7 @@
         <div class="controlrow">
           <div class="control">
             <span class="label" id="l-compat">Agroforestry compatibility
-              <button type="button" class="info" aria-label="What is agroforestry compatibility?" data-tip="How much of a species' habitat value an agroforestry/sustainable-use zone keeps. Field data (camera traps, acoustics in agroforests vs forest) would pin this down; here it is a scenario axis.">?</button></span>
+              <button type="button" class="info" aria-label="What is agroforestry compatibility?" data-tip="How much of a species' habitat value an agroforestry/sustainable-use zone keeps. Field data (camera traps, acoustics in agroforests vs forest) would pin this down. Here you choose a scenario.">?</button></span>
             <div class="segmented" role="radiogroup" aria-labelledby="l-compat" id="g-compat"></div>
           </div>
           <div class="control">
@@ -82,25 +83,6 @@
         </div>
       </section>
 
-      <section class="metrics" aria-live="polite">
-        <div class="stat"><span class="stat-label">Livelihood opportunity kept</span><span class="stat-value" id="m-liv"></span><span class="stat-sub" id="m-liv-sub"></span></div>
-        <div class="stat"><span class="stat-label">Carbon secured</span><span class="stat-value" id="m-carbon"></span><span class="stat-sub" id="m-carbon-sub"></span></div>
-        <div class="stat"><span class="stat-label">Biodiversity secured</span><span class="stat-value" id="m-bio"></span><span class="stat-sub" id="m-bio-sub"></span></div>
-        <div class="stat"><span class="stat-label">Connected network</span><span class="stat-value" id="m-conn"></span><span class="stat-sub" id="m-conn-sub"></span></div>
-      </section>
-
-      <section>
-        <h2>Zone areas</h2>
-        <div class="zonebar" id="zonebar"></div>
-        <ul class="zonelegend" id="zonelegend"></ul>
-      </section>
-
-      <section>
-        <h2>Features secured</h2>
-        <p class="hint">Bar: share secured. Tick: target. Grey tick: reserve alone.</p>
-        <div id="features" class="features"></div>
-      </section>
-
       <footer class="credits">
         Data: Hansen/UMD/Google/USGS/NASA GFC v1.12, ESA WorldCover 2021, ESA CCI Biomass v7,
         Copernicus DEM, Impact Observatory BII, © OpenStreetMap contributors, geoBoundaries, GBIF.
@@ -108,28 +90,47 @@
       </footer>
     </aside>
 
+    <aside class="panel right" aria-label="Results and maps">
+      <section class="metrics" aria-live="polite">
+        <div class="stat"><span class="stat-label">Livelihood opportunity kept</span><span class="stat-value" id="m-liv"></span><span class="stat-sub" id="m-liv-sub"></span></div>
+        <div class="stat"><span class="stat-label">Carbon secured</span><span class="stat-value" id="m-carbon"></span><span class="stat-sub" id="m-carbon-sub"></span></div>
+        <div class="stat"><span class="stat-label">Biodiversity secured</span><span class="stat-value" id="m-bio"></span><span class="stat-sub" id="m-bio-sub"></span></div>
+        <div class="stat"><span class="stat-label">Connected network</span><span class="stat-value" id="m-conn"></span><span class="stat-sub" id="m-conn-sub"></span></div>
+      </section>
+
+      <section id="secured">
+        <h2>What this plan secures</h2>
+        <p class="hint"><strong>Select a row to see its map.</strong> Bars show the share secured, dark ticks the
+          target and grey ticks the reserve alone.</p>
+        <div id="features" class="features"></div>
+      </section>
+    </aside>
+    </div>
+
     <section class="mapwrap" aria-label="Map">
-      <div id="map"></div>
-      <div class="mapctl" id="mapctl">
-        <div class="ctlrow">
-          <span class="ctllabel">Show</span>
-          <div class="segmented small" role="radiogroup" aria-label="Map view" id="g-view"></div>
+      <div class="mapstage">
+        <div id="map"></div>
+        <div class="mapctl" id="mapctl">
+          <div class="ctlrow">
+            <span class="ctllabel">Show</span>
+            <div class="segmented small" role="radiogroup" aria-label="Map view" id="g-view"></div>
+          </div>
+          <div class="ctlrow">
+            <label class="ctllabel" for="opacity">Zoning opacity</label>
+            <input type="range" id="opacity" min="0" max="1" step="0.05" value="0.8">
+          </div>
+          <div class="ctlrow">
+            <span class="ctllabel">Basemap</span>
+            <div class="segmented small" role="radiogroup" aria-label="Basemap" id="g-base"></div>
+          </div>
         </div>
-        <div class="ctlrow">
-          <label class="ctllabel" for="layer-select">Data layer</label>
-          <select id="layer-select"></select>
-        </div>
-        <div class="ctlrow">
-          <label class="ctllabel" for="opacity">Zoning opacity</label>
-          <input type="range" id="opacity" min="0" max="1" step="0.05" value="0.8">
-        </div>
-        <div class="ctlrow">
-          <span class="ctllabel">Basemap</span>
-          <div class="segmented small" role="radiogroup" aria-label="Basemap" id="g-base"></div>
-        </div>
+        <div class="maplegend" id="maplegend"></div>
+        <div class="loading" id="loading">Loading scenarios…</div>
       </div>
-      <div class="maplegend" id="maplegend"></div>
-      <div class="loading" id="loading">Loading scenarios…</div>
+      <div class="layerstrip">
+        <p><strong>Maps behind the plans.</strong> The plans are calculated from these. Select one to see it under the zoning.</p>
+        <div id="layers" class="layers"></div>
+      </div>
     </section>
   </main>
 
@@ -150,7 +151,7 @@
     <p><strong>Limitations.</strong></p>
     <ul>
       <li><strong>The seven species layers behave as one.</strong> They share their inputs and
-        correlate at r ≥ 0.98, so no species target ever drives a plan; lowland forest, riparian
+        correlate at r ≥ 0.98, so no species target ever drives a plan. Lowland forest, riparian
         forest and carbon do. Read "biodiversity secured" beside its lowest feature.</li>
       <li><strong>No threat or counterfactual.</strong> Protection goes where it is cheap and
         deforestation pressure is low. "Carbon secured" is stock in restricted zones, not
@@ -185,6 +186,6 @@
   <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script type="module" src="app.js?v=3"></script>
+  <script type="module" src="app.js?v=4"></script>
 </body>
 </html>

@@ -56,7 +56,7 @@
 - **From-scratch rebuild.** A fresh clone, with all generated outputs deleted, was rebuilt by
   `uv sync --locked && uv run zx all` in 10 min 19 s (7 min of downloads). It reproduced
   the planning-unit table and all 150 zonings **identically** to the committed results.
-  OSM and GBIF are live sources, so later rebuilds can drift slightly; download dates are in
+  OSM and GBIF are live sources, so later rebuilds can drift slightly. Download dates are in
   `data/manifest.json`.
 - **Tests and lint.** 28 tests pass, and ruff lint and format checks are clean.
 - **prioritizr.** prioritizr 9.0.1 reproduces six connectivity-off scenarios exactly: same
@@ -70,7 +70,7 @@
 
 - **Solver: Python + HiGHS (highspy), cross-checked against prioritizr.** The main pipeline
   stays single-language, which keeps CI and Windows setup simple. `zx crosscheck` re-solves six
-  scenarios without the boundary term in prioritizr 9.0.1 (R 4.5.3, highs 1.15.1.1); they match
+  scenarios without the boundary term in prioritizr 9.0.1 (R 4.5.3, highs 1.15.1.1). They match
   exactly. prioritizr's zone boundary penalty is formulated differently from the
   buffer-weighted edge penalty here, so connectivity-on scenarios are not compared. A CI job
   repeats the cross-check on Linux.
@@ -116,4 +116,4 @@
 | 9 Nov: solver + scenarios | Done 24 Oct |
 | 16 Nov: app | Done 24 Oct |
 | **20 Nov: v1** (tests, CI, README, methods, report) | Done 24 Oct |
-| **25 Nov: polish + publish** | Published 5 Nov; author review continues |
+| **25 Nov: polish + publish** | Published 5 Nov, author review continues |

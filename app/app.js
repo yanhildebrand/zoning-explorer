@@ -129,6 +129,22 @@ function segmented(el, options, get, set) {
   });
 }
 
+const shortTitle = (s) => s.replace(/ \(.*\)/, "");
+const layerOf = (f) => (f.id === "carbon" ? "carbon" : `feat_${f.id}`); // each secured feature has a map
+
+// show a data map under the zoning, or hide it if it is already on
+function toggleLayer(id) {
+  const next = state.layer === id ? "none" : id;
+  // dim the zoning so the map underneath stays readable
+  if ((state.layer === "none") !== (next === "none")) {
+    state.opacity = next === "none" ? 0.8 : 0.35;
+    $("opacity").value = state.opacity;
+  }
+  state.layer = next;
+  render();
+  if (next !== "none" && matchMedia("(max-width: 860px)").matches) $("map").scrollIntoView({ block: "start" });
+}
+
 function initControls() {
   const a = D.meta.axes;
   for (const [key, arr] of [["bio", a.biodiversity_target], ["carbon", a.carbon_target]]) {
@@ -145,26 +161,16 @@ function initControls() {
     () => state.view, (v) => { state.view = v; });
   segmented($("g-base"), [{ label: "Satellite", value: "satellite" }, { label: "Map", value: "osm" }], () => state.base, (v) => { state.base = v; });
 
-  const sel = $("layer-select");
-  sel.innerHTML = `<option value="none">None</option>`;
-  const groups = {};
-  for (const l of D.meta.layers) (groups[l.group] ??= []).push(l);
-  for (const [g, ls] of Object.entries(groups)) {
-    const og = document.createElement("optgroup");
-    og.label = g;
-    for (const l of ls) og.appendChild(new Option(l.title, l.id));
-    sel.appendChild(og);
-  }
-  sel.value = state.layer;
-  sel.addEventListener("change", () => {
-    // dim the zoning so the data layer underneath stays readable
-    if ((state.layer === "none") !== (sel.value === "none")) {
-      state.opacity = sel.value === "none" ? 0.8 : 0.35;
-      $("opacity").value = state.opacity;
-    }
-    state.layer = sel.value;
-    render();
+  $("layers").innerHTML = D.meta.layers.filter((l) => l.group === "Context").map((l) =>
+    `<button type="button" data-layer="${l.id}" title="${l.title}"><img src="${DATA}layer_${l.id}.png" alt="" loading="lazy"><span>${shortTitle(l.title)}</span></button>`).join("");
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-layer]");
+    if (!b) return;
+    const host = b.closest("#features, #layers");
+    toggleLayer(b.dataset.layer);
+    host?.querySelector(`[data-layer="${b.dataset.layer}"]`).focus({ preventScroll: true }); // rows are redrawn
   });
+
   $("opacity").value = state.opacity;
   $("opacity").addEventListener("input", (e) => { state.opacity = Number(e.target.value); renderMap(); });
 
@@ -195,8 +201,10 @@ const TOUR = [
   { target: () => $("maplegend"), under: () => $("map"), title: "The map shows one zoning plan",
     text: () => "Each 25 ha square is assigned to protection, agroforestry or community use. The dashed line is the existing nature reserve." },
   { target: () => $("chart").closest("section"), block: "end", title: "How it compares with the others",
-    text: () => `Each dot is one of the ${D.scen.length} plans the model calculated. Further right secures more biodiversity; higher up keeps more livelihood opportunity. Select a dot to load its plan.` },
+    text: () => `Each dot is one of the ${D.scen.length} plans the model calculated. Further right secures more biodiversity. Higher up keeps more livelihood opportunity. Select a dot to load its plan.` },
   { target: () => $("s-carbon").closest(".control"), title: "Try the carbon target", text: carbonStep },
+  { target: () => $("secured"), block: "end", title: "See the maps behind it",
+    text: () => "Select a species or forest type to see its map under the zoning. The species maps are simple estimates that camera-trap and acoustic data would replace." },
   { target: () => $("about-btn"), below: true, title: "What it can't tell you",
     text: () => "This is a demonstrator built on open data. Species habitat and livelihood opportunity are simple proxies, and deforestation threat is not included. The details are here." },
 ];
@@ -206,7 +214,7 @@ function carbonStep() {
   const c = D.meta.axes.carbon_target, top = c.length - 1;
   const from = state.carbon, to = from === top ? 2 : top;
   const kept = (i) => pct(D.scen[D.byId.get(scenarioId(i))].livelihood_retained_share);
-  return `Move it from ${pct(c[from])} to ${pct(c[to])}: ${to > from ? "more" : "less"} land is restricted, and the livelihood opportunity kept goes from ${kept(from)} to ${kept(to)}.`;
+  return `Move it from ${pct(c[from])} to ${pct(c[to])}. ${to > from ? "More" : "Less"} land is restricted and the livelihood opportunity kept goes from ${kept(from)} to ${kept(to)}.`;
 }
 
 const tour = { step: -1, target: null };
@@ -214,8 +222,10 @@ const tour = { step: -1, target: null };
 function placeTour() {
   if (!tour.target) return;
   const card = $("tour"), gap = 14, r = tour.target.getBoundingClientRect();
-  const right = (tour.target.closest(".panel") ?? tour.target).getBoundingClientRect().right + gap;
-  if (!TOUR[tour.step].below && right + card.offsetWidth <= innerWidth - 8) placeTip(right, r.top + (r.height - card.offsetHeight) / 2, card);
+  const box = (tour.target.closest(".panel") ?? tour.target).getBoundingClientRect();
+  const right = box.right + gap, left = box.left - gap - card.offsetWidth, mid = r.top + (r.height - card.offsetHeight) / 2;
+  if (!TOUR[tour.step].below && right + card.offsetWidth <= innerWidth - 8) placeTip(right, mid, card);
+  else if (!TOUR[tour.step].below && left >= 8) placeTip(left, mid, card);
   else { // narrow screens: above the target if it fits, so the results below it stay visible
     const above = r.top - gap - card.offsetHeight, s = TOUR[tour.step];
     const bottom = s.under ? s.under().getBoundingClientRect().bottom : r.bottom;
@@ -236,7 +246,7 @@ function showTour(i) {
   $("tour-back").hidden = i === 0;
   $("tour-next").textContent = last ? "Done" : "Next";
   $("tour").hidden = false;
-  if (last) document.querySelector(".panel").scrollTop = 0;
+  if (last) document.querySelectorAll(".side, .panel").forEach((p) => { p.scrollTop = 0; });
   tour.target.scrollIntoView({ block: s.block ?? "center" });
   placeTour();
   $("tour").focus({ preventScroll: true });
@@ -285,13 +295,8 @@ function renderPanel(s) {
   $("m-conn").textContent = pct(s.secured_largest_patch_share);
   $("m-conn-sub").textContent = `of P+A in one block · ${s.secured_patches} blocks · ${Math.round(s.secured_edge_km)} km edge`;
 
-  const zones = D.meta.zones.slice().reverse(); // P, A, C
-  const areas = { P: s.area_P_ha, A: s.area_A_ha, C: s.area_C_ha };
-  const tot = areas.P + areas.A + areas.C;
-  $("zonebar").innerHTML = zones.map((z) => `<span style="width:${(areas[z.id] / tot) * 100}%;background:${z.color}" title="${z.name}"></span>`).join("");
-  $("zonelegend").innerHTML = zones.map((z) => `<li><i style="background:${z.color}"></i><span><b>${z.name}</b></span><span class="v">${fmtHa(areas[z.id])} · ${pct(areas[z.id] / tot)}</span></li>`).join("");
-
   renderFeatures(s);
+  for (const b of $("layers").children) b.setAttribute("aria-pressed", b.dataset.layer === state.layer);
   renderChart(s);
 }
 
@@ -300,15 +305,16 @@ function renderFeatures(s) {
   let html = "";
   for (const [g, title] of groups) {
     html += `<div class="fgroup">${title}</div>`;
+    if (g === "species") html += `<p class="hint">Simple habitat estimates for now. Camera-trap and acoustic data would replace them.</p>`;
     for (const f of D.meta.features.filter((x) => x.group === g)) {
       const v = s[`secured_${f.id}`], t = s[`target_${f.id}`], b = D.meta.baseline.features[f.id];
-      const label = f.scientific ? `${f.name} <small>${f.iucn}</small>` : f.name.replace(/ \(.*\)/, "");
-      html += `<div class="frow" title="${f.name}: ${pct(v, 1)} secured (target ${pct(t)}, reserve alone ${pct(b)})">
+      const label = f.scientific ? `${f.name} <small>${f.iucn}</small>` : shortTitle(f.name);
+      html += `<button type="button" class="frow" data-layer="${layerOf(f)}" aria-pressed="${state.layer === layerOf(f)}" title="${f.name}: ${pct(v, 1)} secured (target ${pct(t)}, reserve alone ${pct(b)})">
         <span class="name">${label}</span>
         <span class="track"><span class="fill" style="width:${Math.min(v, 1) * 100}%"></span>
           <span class="tick base" style="left:calc(${b * 100}% - 1px)"></span>
           <span class="tick" style="left:calc(${t * 100}% - 1px)"></span></span>
-        <span class="v">${pct(v)}</span></div>`;
+        <span class="v">${pct(v)}</span></button>`;
     }
   }
   $("features").innerHTML = html;
@@ -519,14 +525,17 @@ function onMapClick(e) {
 function legendHTML() {
   let h = "";
   if (state.view === "zoning") {
-    h += `<h3>Zoning plan</h3>` + D.meta.zones.slice().reverse().map((z) => `<div class="row"><i style="background:${z.color}"></i>${z.name}</div>`).join("");
+    const s = D.scen[currentIndex()], ha = (z) => s[`area_${z.id}_ha`];
+    const zones = D.meta.zones.slice().reverse(), tot = zones.reduce((a, z) => a + ha(z), 0); // P, A, C
+    h += `<h3>Zoning plan</h3><div class="zonebar">${zones.map((z) => `<span style="width:${(ha(z) / tot) * 100}%;background:${z.color}"></span>`).join("")}</div>` +
+      zones.map((z) => `<div class="row"><i style="background:${z.color}"></i>${z.name}<span class="v"><span class="ha">${fmtHa(ha(z))} · </span>${pct(ha(z) / tot)}</span></div>`).join("");
   } else if (state.view === "frequency") {
     h += `<h3>Protected in share of all ${D.scen.length} plans</h3><div class="ramp" style="background:linear-gradient(90deg,${FREQ_RAMP.join(",")})"></div><div class="rampl"><span>0%</span><span>50%</span><span>100%</span></div>`;
   }
-  h += `<div class="row" style="margin-top:6px"><i style="border:2px solid #888;background:transparent"></i>Planning region · dashed: reserve</div>`;
+  h += `<div class="row" style="margin-top:6px"><i style="border:2px solid #888;background:transparent"></i>Planning region, with the reserve dashed</div>`;
   const l = D.meta.layers.find((x) => x.id === state.layer);
   if (l) {
-    h += `<h3 style="margin-top:8px">${l.title}</h3>`;
+    h += `<h3 class="layerhead">${l.title}<button type="button" data-layer="${l.id}" aria-label="Hide this map" title="Hide this map">×</button></h3>`;
     if (l.note === "categorical") h += l.legend.map(([n, c]) => `<div class="row"><i style="background:${c}"></i>${n}</div>`).join("");
     else {
       const st = l.legend;
@@ -587,7 +596,6 @@ function render() {
   render();
   addEventListener("hashchange", () => {
     readHash();
-    $("layer-select").value = state.layer;
     $("opacity").value = state.opacity;
     render();
   });

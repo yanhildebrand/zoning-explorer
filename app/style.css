@@ -44,7 +44,11 @@ a { color: var(--accent); }
 .themebtn svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 :root[data-theme="dark"] .themebtn .moon, :root:not([data-theme="dark"]) .themebtn .sun { display: none; }
 
-.layout { flex: 1; display: grid; grid-template-columns: 400px minmax(0, 1fr); min-height: 0; }
+.layout { flex: 1; display: grid; grid-template-columns: 380px minmax(0, 1fr) 360px; min-height: 0; }
+.side { display: contents; }
+.panel.left { grid-area: 1 / 1; }
+.mapwrap { grid-area: 1 / 2; }
+.panel.right { grid-area: 1 / 3; border-right: 0; border-left: 1px solid var(--border); }
 .panel { overflow-y: auto; padding: 16px 18px 24px; background: var(--surface); border-right: 1px solid var(--border); }
 .panel section { margin-bottom: 16px; }
 .panel h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-2); margin: 0 0 8px; }
@@ -74,13 +78,6 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 2px 0; }
 .stat-value { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
 .stat-sub { font-size: 11.5px; color: var(--text-3); font-variant-numeric: tabular-nums; }
 
-.zonebar { display: flex; height: 14px; border-radius: 4px; overflow: hidden; gap: 2px; background: var(--surface); }
-.zonebar span { display: block; height: 100%; transition: width .25s ease; }
-.zonelegend { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; font-size: 12.5px; }
-.zonelegend li { display: grid; grid-template-columns: 12px 1fr auto; gap: 8px; align-items: center; }
-.zonelegend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
-.zonelegend .v { font-variant-numeric: tabular-nums; color: var(--text-2); }
-
 .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
 .chart .axis line, .chart .grid line { stroke: var(--border); }
 .chart .axis text, .chart .axlabel { fill: var(--text-3); font-size: 10.5px; }
@@ -92,8 +89,11 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 2px 0; }
 .chart-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11.5px; color: var(--text-2); margin-top: 4px; align-items: center; }
 .chart-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
 
-.features { display: grid; gap: 5px; }
-.frow { display: grid; grid-template-columns: minmax(0, 1fr) 120px 38px; gap: 8px; align-items: center; font-size: 12.5px; }
+.features { display: grid; gap: 1px; }
+.features .hint { margin: 0 0 2px; }
+.frow { display: grid; grid-template-columns: minmax(0, 1fr) 96px 34px; gap: 8px; align-items: center; width: calc(100% + 12px); margin: 0 -6px; padding: 2px 6px; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; font-size: 12.5px; text-align: left; cursor: pointer; }
+.frow:hover .name, .layers button:hover { text-decoration: underline; }
+.frow[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 22%, transparent); font-weight: 600; }
 .frow .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .frow .name small { color: var(--text-3); }
 .frow .track { position: relative; height: 10px; background: var(--surface-2); border-radius: 3px; }
@@ -103,18 +103,32 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 2px 0; }
 .frow .v { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-2); }
 .fgroup { font-size: 11px; color: var(--text-3); text-transform: uppercase; letter-spacing: .05em; margin-top: 6px; }
 
+.layers { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.layers button { padding: 4px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); color: var(--text-2); font: inherit; font-size: 11px; line-height: 1.25; cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
+.layers img { display: block; width: 100%; height: 52px; object-fit: contain; }
+.layers span { width: 100%; overflow-wrap: break-word; }
+.layers button[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); color: var(--text); font-weight: 600; }
+
 .credits { font-size: 11px; color: var(--text-3); border-top: 1px solid var(--border); padding-top: 10px; }
 
-.mapwrap { position: relative; min-height: 0; }
+.mapwrap { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.mapstage { position: relative; flex: 1; min-height: 0; }
+.layerstrip { padding: 8px 12px 10px; background: var(--surface); border-top: 1px solid var(--border); }
+.layerstrip p { margin: 0 0 6px; color: var(--text-2); font-size: 12.5px; }
+.layerstrip strong { color: var(--text); }
 #map { position: absolute; inset: 0; }
 .mapctl { position: absolute; top: 12px; right: 12px; background: var(--surface); border-radius: 10px; box-shadow: var(--shadow); padding: 10px 12px; display: grid; gap: 8px; max-width: min(320px, calc(100% - 24px)); font-size: 12.5px; }
 .ctlrow { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: center; gap: 8px; }
 .ctllabel { color: var(--text-2); }
-.mapctl select { width: 100%; font: inherit; padding: 4px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--text); }
-.maplegend { position: absolute; left: 12px; bottom: 28px; background: var(--surface); border-radius: 10px; box-shadow: var(--shadow); padding: 10px 12px; font-size: 12px; max-width: 280px; }
+.maplegend { position: absolute; left: 12px; bottom: 28px; background: var(--surface); border-radius: 10px; box-shadow: var(--shadow); padding: 10px 12px; font-size: 12px; max-width: 310px; }
 .maplegend h3 { margin: 0 0 6px; font-size: 12px; }
 .maplegend .row { display: flex; align-items: center; gap: 6px; margin: 2px 0; }
 .maplegend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex: none; }
+.maplegend .v { margin-left: auto; padding-left: 12px; color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.zonebar { display: flex; height: 10px; border-radius: 4px; overflow: hidden; gap: 2px; margin-bottom: 6px; }
+.zonebar span { display: block; height: 100%; }
+.maplegend .layerhead { display: flex; justify-content: space-between; align-items: start; gap: 8px; margin-top: 8px; }
+.layerhead button { border: 0; background: none; padding: 0 2px; color: var(--text-2); font-size: 18px; line-height: 1; cursor: pointer; }
 .maplegend .ramp { height: 10px; border-radius: 3px; margin: 4px 0 2px; }
 .maplegend .rampl { display: flex; justify-content: space-between; color: var(--text-3); font-variant-numeric: tabular-nums; }
 .maplegend + .maplegend { bottom: auto; }
@@ -155,11 +169,23 @@ dialog::backdrop { background: rgba(0, 0, 0, .35); }
 dialog h2 { margin-top: 0; }
 dialog .close { float: right; border: 0; background: none; font-size: 22px; cursor: pointer; color: var(--text-2); }
 
+/* laptops and tablets: both panes share one scrolling column */
+@media (max-width: 1240px) {
+  .layout { grid-template-columns: 380px minmax(0, 1fr); }
+  .side { display: block; grid-area: 1 / 1; overflow-y: auto; background: var(--surface); border-right: 1px solid var(--border); }
+  .panel, .panel.right { overflow: visible; border: 0; }
+  .panel.right { padding-top: 0; }
+}
 @media (max-width: 860px) {
   html, body { height: auto; }
   body { display: block; }
   .layout { display: flex; flex-direction: column; }
-  .mapwrap { display: flex; flex-direction: column; order: -1; }
+  .side { overflow: visible; border-right: 0; }
+  .mapwrap { order: -1; }
+  .mapstage { display: flex; flex-direction: column; }
+  .layerstrip { padding: 10px 16px 12px; border-bottom: 1px solid var(--border); }
+  .layers { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .maplegend .ha { display: none; }
   #map { position: relative; height: 58vh; min-height: 340px; }
   .mapctl { position: static; max-width: none; border-radius: 0; box-shadow: none; border-bottom: 1px solid var(--border); padding: 10px 16px; }
   .ctlrow { grid-template-columns: 84px minmax(0, 1fr); }

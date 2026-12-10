@@ -49,7 +49,7 @@ anyone move through **150 precomputed plans** with sliders.
 flowchart LR
   A[Open data<br/>STAC / COG range reads] --> B[100 m layers<br/>forest, carbon, BII, DEM,<br/>roads, settlements]
   B --> C[Derived layers<br/>connectivity, condition,<br/>travel time, streams,<br/>livelihood opportunity]
-  C --> D[Features & costs<br/>4 forest types, 7 species,<br/>carbon; 11,730 x 25 ha PUs]
+  C --> D[Features & costs<br/>4 forest types, 7 species,<br/>carbon, 11,730 x 25 ha PUs]
   D --> E[Multi-zone MILP<br/>min-set + boundary penalty<br/>HiGHS]
   E --> F[150 scenarios<br/>metrics + zonings]
   F --> G[Static explorer<br/>MapLibre, GitHub Pages]
@@ -59,12 +59,12 @@ flowchart LR
 **Formulation.** This is the prioritizr / Marxan-with-Zones *minimum-set* problem. Each planning
 unit is assigned to one zone. Each feature *f* must reach its target, counting
 `x_P + κ_f · x_A` (protection secures all of a feature, agroforestry a share κ). The objective
-is the livelihood opportunity forgone plus a zone-boundary penalty; P|C edges cost twice as
+is the livelihood opportunity forgone plus a zone-boundary penalty. P|C edges cost twice as
 much as P|A or A|C edges, which rewards buffered protection cores. It is solved exactly as a
 mixed-integer programme with [HiGHS](https://highs.dev) (all 150 plans within 0.9 % of
 optimal, ~2.6 s each). Six scenarios re-solved in R with **prioritizr 9.0.1** give
 identical objectives and identical zonings
-([`results/prioritizr_crosscheck.csv`](results/prioritizr_crosscheck.csv)); the cross-check
+([`results/prioritizr_crosscheck.csv`](results/prioritizr_crosscheck.csv)). The cross-check
 script is [`R/prioritizr_crosscheck.R`](R/prioritizr_crosscheck.R). Full details are in the [methods note](docs/methods.pdf) and
 [`src/zoning/solver.py`](src/zoning/solver.py).
 
@@ -117,7 +117,7 @@ make serve           # explorer at http://localhost:8000
 | `methods` | Typst → `docs/methods.pdf` |
 
 Use `--force` to rebuild a stage. The optional `zx crosscheck` stage compares the solver with
-prioritizr; it needs R with `prioritizr`, `highs` and `tibble`. Rscript is found on PATH, via
+prioritizr. It needs R with `prioritizr`, `highs` and `tibble`. Rscript is found on PATH, via
 `ZX_RSCRIPT`, or via an uncommitted `config/local.yaml` with `rscript:` and `r_libs:` keys. The study area, zones, features and scenario grid are plain
 YAML in [`config/`](config). Pointing `config/study_area.yaml` at another landscape re-runs
 everything there.
@@ -186,7 +186,7 @@ the consequences immediately, and discuss the protection-frequency map: units pr
 almost every plan are robust, while units that switch between plans are where choices
 matter. Real zoning requires free, prior and informed consent, participatory mapping of
 customary land and resource use, and community-defined targets. The tool supports those
-processes; it does not replace them.
+processes. It does not replace them.
 
 ![Protection frequency across all plans](docs/screenshots/frequency.png)
 
