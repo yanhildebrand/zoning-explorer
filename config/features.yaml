@@ -2,7 +2,8 @@
 #
 # Species layers are rule-based "area of habitat"-style models (Brooks et al. 2019) built from
 # elevation limits, habitat associations and sensitivity to fragmentation and hunting. The
-# parameters are expert-judgement placeholders informed by IUCN Red List / BirdLife accounts.
+# parameters are placeholders informed by IUCN Red List / BirdLife accounts. They have not been
+# reviewed by an ecologist or fitted to field data.
 # They are NOT fitted occupancy models: in the PhD these layers would be replaced by occupancy or
 # SDM outputs from validated camera-trap and acoustic data.
 #

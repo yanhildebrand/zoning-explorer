@@ -52,7 +52,7 @@ Tree cover and loss 2001–2024 (Hansen GFC v1.12, 30 m). Land cover (ESA WorldC
 == Biodiversity features
 *Four coarse-filter forest types*, each condition-weighted: lowland (\<300 m), hill (300–900 m), upper/montane (>900 m) and riparian (≤100 m from streams). *Seven indicator species*: helmeted and rhinoceros hornbills, Abbott's grey gibbon, Sunda pangolin, Sunda clouded leopard, sun bear and bearded pig. Each has an area-of-habitat-style rule model (Brooks et al. 2019):
 $ H = [f(1 - w + w s) + m mu] dot E("elev") dot k^gamma dot (1 - h e^(-t\/tau)) $
-where $f, m$ are the forest and open-mosaic shares, $s$ is forest structure (AGB/250), $k$ is connectivity and the last term is hunting pressure. The parameters ($w, mu, gamma, h$, elevation limit) are expert-judgement placeholders informed by IUCN accounts. GBIF shows why primary data are needed: there is no helmeted hornbill record within 500 km and no clouded leopard or sun bear record within 250 km, while bearded pig and rhinoceros hornbill are recorded close by (@tab-gbif).
+where $f, m$ are the forest and open-mosaic shares, $s$ is forest structure (AGB/250), $k$ is connectivity and the last term is hunting pressure. The parameters ($w, mu, gamma, h$, elevation limit) are placeholders informed by IUCN accounts, not reviewed by an ecologist or fitted to field data. GBIF shows why primary data are needed: there is no helmeted hornbill record within 500 km and no clouded leopard or sun bear record within 250 km, while bearded pig and rhinoceros hornbill are recorded close by (@tab-gbif).
 
 #figure(
   text(size: 7.6pt, table(

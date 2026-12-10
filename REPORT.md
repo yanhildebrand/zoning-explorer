@@ -33,8 +33,8 @@
 1. **Study area.** The studentship's 12-village landscape is not public. I used the
    Gunung Nyiut nature reserve plus a 10 km village belt (294 kha), Planet Indonesia's
    longest-running forest site, as a stand-in. Changing it is one config file.
-2. **Species layers.** These are rule-based area-of-habitat models whose parameters are expert
-   judgement informed by IUCN accounts. They are not fitted. GBIF has almost no nearby records
+2. **Species layers.** These are rule-based area-of-habitat models whose parameters are
+   placeholders informed by IUCN accounts, not reviewed by an ecologist or fitted to field data. GBIF has almost no nearby records
    for most of the species. Because they share inputs, the seven layers correlate at r ≥ 0.98
    and act as one layer: no species target binds in the 25 central-compatibility plans with
    the connectivity penalty on.

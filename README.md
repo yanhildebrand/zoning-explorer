@@ -168,9 +168,10 @@ The first two limitations matter most for interpreting the results.
   stock inside restricted zones, not avoided emissions, and hunting pressure does not respond
   to zoning.
 - **Species layers are rule-based habitat models.** They combine elevation, forest structure,
-  connectivity and hunting pressure, with parameters taken from IUCN accounts as expert
-  judgement. They are not occupancy models. GBIF illustrates the data gap: no helmeted hornbill
-  record within 500 km, and no clouded leopard or sun bear record within 250 km.
+  connectivity and hunting pressure. The parameters are placeholders informed by IUCN accounts,
+  not reviewed by an ecologist or fitted to field data. These are not occupancy models. GBIF
+  illustrates the data gap: no helmeted hornbill record within 500 km, and no clouded leopard or
+  sun bear record within 250 km.
 - **The livelihood opportunity index is a biophysical proxy** (slope, elevation, travel time,
   current use). It does not measure income, tenure or customary use. Village boundaries and
   existing permits are not represented.
