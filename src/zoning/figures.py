@@ -91,7 +91,8 @@ def study_area_figure(out):
             ax.imshow(a, extent=ext, interpolation="nearest")
         else:
             im = ax.imshow(a, cmap=cm[0], vmin=cm[1], vmax=cm[2], extent=ext)
-            cb = fig.colorbar(im, ax=ax, orientation="horizontal", fraction=0.05, pad=0.02)
+            # an inset axis takes no space from the map, so all four maps stay aligned
+            cb = fig.colorbar(im, cax=ax.inset_axes([0, -0.09, 1, 0.055]), orientation="horizontal")
             cb.outline.set_visible(False)
         _outline(ax, grid, ext)
         ax.set_title(title, fontsize=9, color=INK, loc="left")
@@ -106,8 +107,12 @@ def study_area_figure(out):
     ]
     axs[0].legend(
         handles=handles,
-        loc="lower center",
-        bbox_to_anchor=(0.5, -0.32),
+        loc="upper left",
+        bbox_to_anchor=(0, -0.03),
+        borderaxespad=0,
+        borderpad=0,
+        handlelength=1.2,
+        columnspacing=1.2,
         ncol=2,
         frameon=False,
         fontsize=7,

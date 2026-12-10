@@ -79,6 +79,7 @@ Here $c_(i z)$ is the livelihood opportunity forgone in zone $z$ (P keeps 5 %, A
 == Scenarios
 #N.n_scenarios scenarios form a full factorial: biodiversity target (30–70 % of each feature) × carbon target (30–90 % of AGC, #N.carbon_total_Mt Mt C in total) × agroforestry compatibility κ (low/central/high) × connectivity penalty (off/on). Metrics per scenario are attainment per feature, carbon secured, livelihood opportunity kept, zone areas and network connectivity (patches, largest-patch share, edge length).
 
+#colbreak() // start the results on page 2
 == Results (connectivity on)
 The reserve alone secures #pc(N.core_share.bearded_pig)–#pc(N.core_share.helmeted_hornbill) of each species' habitat and #pc(N.core_share.forest_montane) of montane forest. It secures only #pc(N.core_share.forest_lowland) of lowland and #pc(N.core_share.forest_riparian) of riparian forest, and these two features drive most of the zoning outside it, as is typical of upland-biased reserves. Livelihood opportunity kept falls from #pc(N.baseline_livelihood) (reserve only) to #pc(ex("b50_c60_central_k10").livelihood_retained_share) at 50 %/60 % targets and #pc(ex("b70_c90_central_k10").livelihood_retained_share) at 70 %/90 % (@fig-zones, @fig-tradeoff).
 
