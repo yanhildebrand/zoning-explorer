@@ -106,14 +106,23 @@ input[type="range"] { width: 100%; accent-color: var(--accent); margin: 2px 0; }
 .layers { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; }
 .layers button { padding: 4px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); color: var(--text-2); font: inherit; font-size: 10.5px; line-height: 1.25; cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
 .layers img { display: block; width: 100%; height: 52px; object-fit: contain; }
-.layers span { width: 100%; overflow-wrap: break-word; }
+.layers span { width: 100%; }
 .layers button[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); color: var(--text); font-weight: 600; }
+/* two rows when nine cards in a row would be too narrow for their labels, three on phones */
+@container (max-width: 620px) {
+  .layers { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .layers img { height: 34px; }
+}
+@container (max-width: 400px) {
+  .layers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .layers img { height: 52px; }
+}
 
 .credits { font-size: 11px; color: var(--text-3); border-top: 1px solid var(--border); padding-top: 10px; }
 
 .mapwrap { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 .mapstage { position: relative; flex: 1; min-height: 0; }
-.layerstrip { padding: 8px 12px 10px; background: var(--surface); border-top: 1px solid var(--border); }
+.layerstrip { container-type: inline-size; padding: 8px 12px 10px; background: var(--surface); border-top: 1px solid var(--border); }
 .layerstrip p { margin: 0 0 6px; color: var(--text-2); font-size: 12.5px; }
 .layerstrip strong { color: var(--text); }
 #map { position: absolute; inset: 0; }
@@ -196,7 +205,6 @@ dialog .close { float: right; border: 0; background: none; font-size: 22px; curs
   .mapwrap { order: -1; }
   .mapstage { display: flex; flex-direction: column; }
   .layerstrip { padding: 10px 16px 12px; border-bottom: 1px solid var(--border); }
-  .layers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .maplegend .ha { display: none; }
   #map { position: relative; height: 58vh; min-height: 340px; }
   .mapctl { position: static; max-width: none; border-radius: 0; box-shadow: none; border-bottom: 1px solid var(--border); padding: 10px 16px; }
