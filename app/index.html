@@ -16,7 +16,7 @@
     })();
   </script>
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <header class="topbar">
@@ -125,9 +125,15 @@
         <div class="maplegend" id="maplegend"></div>
         <div class="loading" id="loading">Loading scenarios…</div>
       </div>
-      <div class="layerstrip">
-        <p><strong>Choose a map.</strong> The first two are results. The others go into the
-          <button type="button" class="inline-link" data-open-about="a-how">calculation</button>.</p>
+      <div class="layerstrip" id="strip">
+        <div class="striphead">
+          <strong id="l-group">Choose a map</strong>
+          <div class="segmented small" role="radiogroup" aria-labelledby="l-group" id="g-group"></div>
+          <p data-for="main">Two results, then the maps behind the
+            <button type="button" class="inline-link" data-open-about="a-how">calculation</button>.</p>
+          <p data-for="species" hidden>Simple habitat estimates that camera-trap and acoustic data would replace.</p>
+          <p data-for="forest" hidden>Where each forest type is still intact.</p>
+        </div>
         <div id="layers" class="layers"></div>
       </div>
     </section>
@@ -208,6 +214,6 @@
   <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script type="module" src="app.js?v=6"></script>
+  <script type="module" src="app.js?v=7"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@ const pct = (v, d = 0) => `${(v * 100).toFixed(d)}%`;
 const fmtHa = (ha) => (ha >= 1e4 ? `${(ha / 1e3).toFixed(0)} kha` : `${Math.round(ha).toLocaleString()} ha`);
 const pad2 = (n) => String(n).padStart(2, "0");
 
-const state = { bio: 2, carbon: 2, compat: "central", conn: 1, view: "zoning", layer: "none", base: "satellite", opacity: 0.85 };
+const state = { bio: 2, carbon: 2, compat: "central", conn: 1, view: "zoning", layer: "none", group: "main", base: "satellite", opacity: 0.85 };
 let D; // loaded data
 let map;
 
@@ -91,6 +91,7 @@ function readHash() {
   if (a.compat.includes(p.get("k"))) state.compat = p.get("k");
   if (p.has("n")) state.conn = p.get("n") === "off" ? 0 : 1;
   state.layer = D.meta.layers.some((l) => l.id === p.get("layer")) ? p.get("layer") : "none";
+  if (state.layer !== "none") state.group = groupOf(state.layer);
   if (["zoning", "frequency", "none"].includes(p.get("view"))) state.view = p.get("view");
   else if (p.has("b")) state.view = "zoning";
 }
@@ -131,6 +132,12 @@ function segmented(el, options, get, set) {
 const shortTitle = (s) => s.replace(/ \(.*\)/, "");
 const layerOf = (f) => (f.id === "carbon" ? "carbon" : `feat_${f.id}`); // each secured feature has a map
 
+// the map cards come in three groups, and the zoning plan is the first card in each
+const groupOf = (id) => {
+  const f = D.meta.features.find((x) => layerOf(x) === id);
+  return { species: "species", ecosystem: "forest" }[f?.group] ?? "main";
+};
+
 // one map at a time: "zoning", "frequency" or a data layer (view "zoning" + a layer = zones on top)
 const currentMap = () => (state.layer === "none" ? state.view : state.layer);
 function selectMap(id) {
@@ -138,6 +145,7 @@ function selectMap(id) {
   const isResult = next === "zoning" || next === "frequency";
   state.layer = isResult ? "none" : next;
   state.view = isResult ? next : "none";
+  if (next !== "zoning") state.group = groupOf(next);
   render();
   if (matchMedia("(max-width: 860px)").matches) $("map").scrollIntoView({ block: "start" });
 }
@@ -174,9 +182,11 @@ function initControls() {
 
   const short = { carbon: "Carbon", connectivity: "Connected forest", travel_time: "Travel time", livelihood: "Livelihood" };
   const cards = [["zoning", "Zoning plan", ""], ["frequency", "How often protected", zoningImage(0, "frequency")],
-    ...D.meta.layers.filter((l) => l.group === "Context").map((l) => [l.id, short[l.id] ?? shortTitle(l.title), `${DATA}layer_${l.id}.png`, l.title])];
+    ...D.meta.layers.map((l) => [l.id, short[l.id] ?? shortTitle(l.title), `${DATA}layer_${l.id}.png`, l.title])];
   $("layers").innerHTML = cards.map(([id, label, src, title = label]) =>
-    `<button type="button" data-layer="${id}" title="${title}"><img ${src && `src="${src}"`} alt=""><span>${label}</span></button>`).join("");
+    `<button type="button" data-layer="${id}" data-group="${id === "zoning" ? "all" : groupOf(id)}" title="${title}"><img ${src && `src="${src}"`} alt="" loading="lazy"><span>${label}</span></button>`).join("");
+  segmented($("g-group"), [{ label: "Plan and inputs", value: "main" }, { label: "Species", value: "species" }, { label: "Forest types", value: "forest" }],
+    () => state.group, (v) => { state.group = v; });
   $("overlay").addEventListener("change", (e) => { state.view = e.target.checked ? "zoning" : "none"; render(); });
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-layer]");
@@ -223,8 +233,8 @@ const TOUR = [
   { target: () => $("chart").closest("section"), block: "end", title: "How it compares with the others",
     text: () => `Each dot is one of the ${D.scen.length} plans the model calculated. Further right secures more biodiversity. Higher up keeps more livelihood opportunity. Select a dot to load its plan.` },
   { target: () => $("s-carbon").closest(".control"), title: "Try the carbon target", text: carbonStep },
-  { target: () => $("secured"), block: "end", title: "See the maps behind it",
-    text: () => "Select a species or forest type to see its map. The species maps are simple estimates that camera-trap and acoustic data would replace. The first card below the map brings back the zoning plan." },
+  { target: () => $("strip"), above: true, title: "See the maps behind it",
+    text: () => "Switch between the plan and its inputs, the seven species and the four forest types. The species maps are simple estimates that camera-trap and acoustic data would replace." },
   { target: () => $("about-btn"), below: true, title: "What it can't tell you",
     text: () => "This is a demonstrator built on open data. Species habitat and livelihood opportunity are simple proxies, and deforestation threat is not included. The details are here." },
 ];
@@ -244,8 +254,9 @@ function placeTour() {
   const card = $("tour"), gap = 14, r = tour.target.getBoundingClientRect();
   const box = (tour.target.closest(".panel") ?? tour.target).getBoundingClientRect();
   const right = box.right + gap, left = box.left - gap - card.offsetWidth, mid = r.top + (r.height - card.offsetHeight) / 2;
-  if (!TOUR[tour.step].below && right + card.offsetWidth <= innerWidth - 8) placeTip(right, mid, card);
-  else if (!TOUR[tour.step].below && left >= 8) placeTip(left, mid, card);
+  const beside = !TOUR[tour.step].below && !TOUR[tour.step].above;
+  if (beside && right + card.offsetWidth <= innerWidth - 8) placeTip(right, mid, card);
+  else if (beside && left >= 8) placeTip(left, mid, card);
   else { // narrow screens: above the target if it fits, so the results below it stay visible
     const above = r.top - gap - card.offsetHeight, s = TOUR[tour.step];
     const bottom = s.under ? s.under().getBoundingClientRect().bottom : r.bottom;
@@ -301,7 +312,7 @@ function renderPanel(s) {
   $("o-carbon").textContent = pct(a.carbon_target[state.carbon]);
   $("s-bio").value = state.bio;
   $("s-carbon").value = state.carbon;
-  ["g-compat", "g-conn", "g-base"].forEach((id) => $(id)._sync());
+  ["g-compat", "g-conn", "g-base", "g-group"].forEach((id) => $(id)._sync());
 
   const base = D.meta.baseline;
   $("m-liv").textContent = pct(s.livelihood_retained_share);
@@ -316,7 +327,11 @@ function renderPanel(s) {
   $("m-conn-sub").textContent = `of P+A in one block · ${s.secured_patches} blocks · ${Math.round(s.secured_edge_km)} km edge`;
 
   renderFeatures(s);
-  for (const b of $("layers").children) b.setAttribute("aria-pressed", b.dataset.layer === currentMap());
+  for (const b of $("layers").children) {
+    b.setAttribute("aria-pressed", b.dataset.layer === currentMap());
+    b.hidden = !["all", state.group].includes(b.dataset.group);
+  }
+  document.querySelectorAll("#strip [data-for]").forEach((p) => { p.hidden = p.dataset.for !== state.group; });
   $("overlay-row").hidden = state.layer === "none";
   $("overlay").checked = state.view === "zoning";
   renderChart(s);
