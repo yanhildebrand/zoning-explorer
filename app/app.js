@@ -172,7 +172,7 @@ function initControls() {
   segmented($("g-conn"), [{ label: "Off", value: 0 }, { label: "On", value: 1 }], () => state.conn, (v) => { state.conn = v; });
   segmented($("g-base"), [{ label: "Satellite", value: "satellite" }, { label: "Map", value: "osm" }], () => state.base, (v) => { state.base = v; });
 
-  const short = { carbon: "Carbon", connectivity: "Connectivity", travel_time: "Travel time", livelihood: "Livelihood" };
+  const short = { carbon: "Carbon", connectivity: "Connected forest", travel_time: "Travel time", livelihood: "Livelihood" };
   const cards = [["zoning", "Zoning plan", ""], ["frequency", "How often protected", zoningImage(0, "frequency")],
     ...D.meta.layers.filter((l) => l.group === "Context").map((l) => [l.id, short[l.id] ?? shortTitle(l.title), `${DATA}layer_${l.id}.png`, l.title])];
   $("layers").innerHTML = cards.map(([id, label, src, title = label]) =>
