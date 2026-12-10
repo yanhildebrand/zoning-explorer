@@ -7,7 +7,7 @@ const pct = (v, d = 0) => `${(v * 100).toFixed(d)}%`;
 const fmtHa = (ha) => (ha >= 1e4 ? `${(ha / 1e3).toFixed(0)} kha` : `${Math.round(ha).toLocaleString()} ha`);
 const pad2 = (n) => String(n).padStart(2, "0");
 
-const state = { bio: 2, carbon: 2, compat: "central", conn: 1, view: "zoning", layer: "none", base: "satellite", opacity: 0.8 };
+const state = { bio: 2, carbon: 2, compat: "central", conn: 1, view: "zoning", layer: "none", base: "satellite", opacity: 0.85 };
 let D; // loaded data
 let map;
 
@@ -91,7 +91,6 @@ function readHash() {
   if (a.compat.includes(p.get("k"))) state.compat = p.get("k");
   if (p.has("n")) state.conn = p.get("n") === "off" ? 0 : 1;
   state.layer = D.meta.layers.some((l) => l.id === p.get("layer")) ? p.get("layer") : "none";
-  state.opacity = state.layer === "none" ? 0.8 : 0.35;
   if (["zoning", "frequency", "none"].includes(p.get("view"))) state.view = p.get("view");
   else if (p.has("b")) state.view = "zoning";
 }
@@ -132,18 +131,32 @@ function segmented(el, options, get, set) {
 const shortTitle = (s) => s.replace(/ \(.*\)/, "");
 const layerOf = (f) => (f.id === "carbon" ? "carbon" : `feat_${f.id}`); // each secured feature has a map
 
-// show a data map under the zoning, or hide it if it is already on
-function toggleLayer(id) {
-  const next = state.layer === id ? "none" : id;
-  // dim the zoning so the map underneath stays readable
-  if ((state.layer === "none") !== (next === "none")) {
-    state.opacity = next === "none" ? 0.8 : 0.35;
-    $("opacity").value = state.opacity;
-  }
-  state.layer = next;
+// one map at a time: "zoning", "frequency" or a data layer (view "zoning" + a layer = zones on top)
+const currentMap = () => (state.layer === "none" ? state.view : state.layer);
+function selectMap(id) {
+  const next = id === currentMap() ? "zoning" : id; // selecting the same map again returns to the plan
+  const isResult = next === "zoning" || next === "frequency";
+  state.layer = isResult ? "none" : next;
+  state.view = isResult ? next : "none";
   render();
-  if (next !== "none" && matchMedia("(max-width: 860px)").matches) $("map").scrollIntoView({ block: "start" });
+  if (matchMedia("(max-width: 860px)").matches) $("map").scrollIntoView({ block: "start" });
 }
+
+// shown in the legend: what each input map does in the calculation
+const MAP_USE = {
+  terrain: "Sets the elevation limits of species and where land is flat and low enough to farm.",
+  forest_change: "Forest still standing in 2024 counts as habitat. Past loss is shown for context.",
+  carbon: "Counts towards the carbon target. Denser forest also scores higher as habitat.",
+  condition: "Intact forest counts more towards the four forest-type targets.",
+  connectivity: "The share of forest within 2 km. Connected forest scores higher as habitat.",
+  travel_time: "Close to villages, livelihood opportunity is higher and habitat scores are lower because of hunting.",
+  livelihood: "The plans lose as little of this as possible.",
+};
+const mapUse = (id) => {
+  const f = D.meta.features.find((x) => layerOf(x) === id && x.group !== "carbon");
+  if (!f) return MAP_USE[id];
+  return f.group === "species" ? "Estimated habitat value. Each plan secures at least the target share of it." : "Intact area of this forest type. Each plan secures at least the target share of it.";
+};
 
 function initControls() {
   const a = D.meta.axes;
@@ -157,17 +170,19 @@ function initControls() {
   const cap = (s) => s[0].toUpperCase() + s.slice(1);
   segmented($("g-compat"), a.compat.map((v) => ({ label: cap(v), value: v })), () => state.compat, (v) => { state.compat = v; });
   segmented($("g-conn"), [{ label: "Off", value: 0 }, { label: "On", value: 1 }], () => state.conn, (v) => { state.conn = v; });
-  segmented($("g-view"), [{ label: "Plan", value: "zoning" }, { label: "Frequency", value: "frequency" }, { label: "None", value: "none" }],
-    () => state.view, (v) => { state.view = v; });
   segmented($("g-base"), [{ label: "Satellite", value: "satellite" }, { label: "Map", value: "osm" }], () => state.base, (v) => { state.base = v; });
 
-  $("layers").innerHTML = D.meta.layers.filter((l) => l.group === "Context").map((l) =>
-    `<button type="button" data-layer="${l.id}" title="${l.title}"><img src="${DATA}layer_${l.id}.png" alt="" loading="lazy"><span>${shortTitle(l.title)}</span></button>`).join("");
+  const short = { carbon: "Carbon", connectivity: "Connectivity", travel_time: "Travel time", livelihood: "Livelihood" };
+  const cards = [["zoning", "Zoning plan", ""], ["frequency", "How often protected", zoningImage(0, "frequency")],
+    ...D.meta.layers.filter((l) => l.group === "Context").map((l) => [l.id, short[l.id] ?? shortTitle(l.title), `${DATA}layer_${l.id}.png`, l.title])];
+  $("layers").innerHTML = cards.map(([id, label, src, title = label]) =>
+    `<button type="button" data-layer="${id}" title="${title}"><img ${src && `src="${src}"`} alt=""><span>${label}</span></button>`).join("");
+  $("overlay").addEventListener("change", (e) => { state.view = e.target.checked ? "zoning" : "none"; render(); });
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-layer]");
     if (!b) return;
     const host = b.closest("#features, #layers");
-    toggleLayer(b.dataset.layer);
+    selectMap(b.dataset.layer);
     host?.querySelector(`[data-layer="${b.dataset.layer}"]`).focus({ preventScroll: true }); // rows are redrawn
   });
 
@@ -176,7 +191,12 @@ function initControls() {
 
   $("n-scen").textContent = D.scen.length;
   const dlg = $("about");
-  const open = () => dlg.showModal();
+  const open = (e) => {
+    dlg.showModal();
+    const part = e.currentTarget.dataset.openAbout;
+    if (part) $(part).scrollIntoView({ block: "start" }); else dlg.scrollTop = 0;
+  };
+  $("a-npu").textContent = D.n.toLocaleString("en-GB");
   $("about-btn").addEventListener("click", open);
   document.querySelectorAll("[data-open-about]").forEach((b) => b.addEventListener("click", open));
   const sa = D.meta.study_area;
@@ -204,7 +224,7 @@ const TOUR = [
     text: () => `Each dot is one of the ${D.scen.length} plans the model calculated. Further right secures more biodiversity. Higher up keeps more livelihood opportunity. Select a dot to load its plan.` },
   { target: () => $("s-carbon").closest(".control"), title: "Try the carbon target", text: carbonStep },
   { target: () => $("secured"), block: "end", title: "See the maps behind it",
-    text: () => "Select a species or forest type to see its map under the zoning. The species maps are simple estimates that camera-trap and acoustic data would replace." },
+    text: () => "Select a species or forest type to see its map. The species maps are simple estimates that camera-trap and acoustic data would replace. The first card below the map brings back the zoning plan." },
   { target: () => $("about-btn"), below: true, title: "What it can't tell you",
     text: () => "This is a demonstrator built on open data. Species habitat and livelihood opportunity are simple proxies, and deforestation threat is not included. The details are here." },
 ];
@@ -281,7 +301,7 @@ function renderPanel(s) {
   $("o-carbon").textContent = pct(a.carbon_target[state.carbon]);
   $("s-bio").value = state.bio;
   $("s-carbon").value = state.carbon;
-  ["g-compat", "g-conn", "g-view", "g-base"].forEach((id) => $(id)._sync());
+  ["g-compat", "g-conn", "g-base"].forEach((id) => $(id)._sync());
 
   const base = D.meta.baseline;
   $("m-liv").textContent = pct(s.livelihood_retained_share);
@@ -296,7 +316,9 @@ function renderPanel(s) {
   $("m-conn-sub").textContent = `of P+A in one block · ${s.secured_patches} blocks · ${Math.round(s.secured_edge_km)} km edge`;
 
   renderFeatures(s);
-  for (const b of $("layers").children) b.setAttribute("aria-pressed", b.dataset.layer === state.layer);
+  for (const b of $("layers").children) b.setAttribute("aria-pressed", b.dataset.layer === currentMap());
+  $("overlay-row").hidden = state.layer === "none";
+  $("overlay").checked = state.view === "zoning";
   renderChart(s);
 }
 
@@ -407,7 +429,7 @@ const canvas = document.createElement("canvas");
 function hexToRgb(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
 const FREQ_RAMP = ["#f7fcf5", "#c7e9c0", "#74c476", "#31a354", "#006d2c", "#00441b"];
 
-function zoningImage(k) {
+function zoningImage(k, view = state.view) {
   const { width: W, height: H } = D.meta.pu;
   canvas.width = W; canvas.height = H;
   const ctx = canvas.getContext("2d");
@@ -418,7 +440,7 @@ function zoningImage(k) {
   for (let i = 0; i < D.n; i++) {
     const o = D.cellOf[i] * 4;
     let rgb, al;
-    if (state.view === "frequency") {
+    if (view === "frequency") {
       const f = D.freq[i];
       const t = f * (ramp.length - 1), j = Math.min(Math.floor(t), ramp.length - 2), u = t - j;
       rgb = ramp[j].map((c, q) => c + (ramp[j + 1][q] - c) * u);
@@ -524,28 +546,31 @@ function onMapClick(e) {
 
 function legendHTML() {
   let h = "";
+  const l = D.meta.layers.find((x) => x.id === state.layer);
+  if (l) {
+    h += `<h3>${l.title}</h3>`;
+    if (l.note === "categorical") h += l.legend.map(([n, c]) => `<div class="row"><i style="background:${c}"></i>${n}</div>`).join("");
+    else {
+      const st = l.legend, lo = l.unit ? "" : " low", hi = l.unit ? ` ${l.unit}` : " high";
+      h += `<div class="ramp" style="background:linear-gradient(90deg,${st.map((s) => s[1]).join(",")})"></div><div class="rampl"><span>${st[0][0]}${lo}</span><span>${st.at(-1)[0]}${hi}</span></div>`;
+    }
+    h += `<p class="use">${mapUse(l.id)}</p>`;
+  }
   if (state.view === "zoning") {
     const s = D.scen[currentIndex()], ha = (z) => s[`area_${z.id}_ha`];
     const zones = D.meta.zones.slice().reverse(), tot = zones.reduce((a, z) => a + ha(z), 0); // P, A, C
     h += `<h3>Zoning plan</h3><div class="zonebar">${zones.map((z) => `<span style="width:${(ha(z) / tot) * 100}%;background:${z.color}"></span>`).join("")}</div>` +
       zones.map((z) => `<div class="row"><i style="background:${z.color}"></i>${z.name}<span class="v"><span class="ha">${fmtHa(ha(z))} · </span>${pct(ha(z) / tot)}</span></div>`).join("");
   } else if (state.view === "frequency") {
-    h += `<h3>Protected in share of all ${D.scen.length} plans</h3><div class="ramp" style="background:linear-gradient(90deg,${FREQ_RAMP.join(",")})"></div><div class="rampl"><span>0%</span><span>50%</span><span>100%</span></div>`;
+    h += `<h3>How often each square is protected</h3><div class="ramp" style="background:linear-gradient(90deg,${FREQ_RAMP.join(",")})"></div><div class="rampl"><span>0%</span><span>50%</span><span>100% of plans</span></div>
+      <p class="use">Dark squares are protected in almost every plan. In between is where choices matter.</p>`;
   }
-  h += `<div class="row" style="margin-top:6px"><i style="border:2px solid #888;background:transparent"></i>Planning region, with the reserve dashed</div>`;
-  const l = D.meta.layers.find((x) => x.id === state.layer);
-  if (l) {
-    h += `<h3 class="layerhead">${l.title}<button type="button" data-layer="${l.id}" aria-label="Hide this map" title="Hide this map">×</button></h3>`;
-    if (l.note === "categorical") h += l.legend.map(([n, c]) => `<div class="row"><i style="background:${c}"></i>${n}</div>`).join("");
-    else {
-      const st = l.legend;
-      h += `<div class="ramp" style="background:linear-gradient(90deg,${st.map((s) => s[1]).join(",")})"></div><div class="rampl"><span>${st[0][0]}</span><span>${st.at(-1)[0]}${l.unit ? ` ${l.unit}` : ""}</span></div>`;
-    }
-  }
+  h += `<div class="row region"><i class="line"></i>Planning region<i class="line dashed"></i>Nature reserve</div>`;
+  if (currentMap() !== "zoning") h += `<button type="button" class="back" data-layer="zoning">← Back to the zoning plan</button>`;
   return h;
 }
 
-const shown = { zoning: null, layer: null }; // what the image sources currently hold
+const shown = { zoning: null, layer: null, thumb: null }; // what the image sources currently hold
 const zoningKey = () => (state.view === "frequency" ? "frequency" : scenarioId());
 
 function renderMap() {
@@ -557,7 +582,8 @@ function renderMap() {
     shown.zoning = zoningKey();
     map.getSource("zoning").updateImage({ url: zoningImage(currentIndex()), coordinates: D.meta.pu.corners });
   }
-  map.setPaintProperty("zoning", "raster-opacity", state.opacity);
+  map.setPaintProperty("zoning", "raster-opacity", state.layer === "none" ? state.opacity : 0.35);
+  map.setPaintProperty("datalayer", "raster-opacity", state.opacity);
   if (state.layer === "none") map.setLayoutProperty("datalayer", "visibility", "none");
   else {
     if (shown.layer !== state.layer) {
@@ -576,6 +602,10 @@ function render() {
   if (k === undefined) return;
   const key = JSON.stringify(state);
   renderPanel(D.scen[k]);
+  if (shown.thumb !== k) { // the first card always previews the selected plan
+    shown.thumb = k;
+    $("layers").querySelector('[data-layer="zoning"] img').src = zoningImage(k, "zoning");
+  }
   if (key !== lastKey) { renderMap(); lastKey = key; }
   writeHash();
   placeTour();

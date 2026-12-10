@@ -16,7 +16,7 @@
     })();
   </script>
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <header class="topbar">
@@ -42,11 +42,12 @@
       <section class="intro">
         <p>An optimisation model calculated these <strong id="n-scen">150</strong> zoning plans from
           public satellite maps of forest and carbon, elevation data, roads and villages. Wildlife
-          habitat and <em>livelihood opportunity</em> are estimated from these with simple rules.</p>
+          habitat and <em>livelihood opportunity</em> are estimated from these with
+          <button type="button" class="inline-link" data-open-about="a-rules">simple rules</button>.</p>
         <p>There is one plan per combination of the settings below. Each meets its targets with as
           little loss of livelihood opportunity as possible.</p>
         <p class="caveat">This is a demonstrator, not a zoning recommendation. See the
-          <button type="button" class="inline-link" data-open-about>limitations</button>.</p>
+          <button type="button" class="inline-link" data-open-about="a-limits">limitations</button>.</p>
       </section>
 
       <section>
@@ -112,23 +113,21 @@
         <div id="map"></div>
         <div class="mapctl" id="mapctl">
           <div class="ctlrow">
-            <span class="ctllabel">Show</span>
-            <div class="segmented small" role="radiogroup" aria-label="Map view" id="g-view"></div>
-          </div>
-          <div class="ctlrow">
-            <label class="ctllabel" for="opacity">Zoning opacity</label>
+            <label class="ctllabel" for="opacity">Map opacity</label>
             <input type="range" id="opacity" min="0" max="1" step="0.05" value="0.8">
           </div>
           <div class="ctlrow">
             <span class="ctllabel">Basemap</span>
             <div class="segmented small" role="radiogroup" aria-label="Basemap" id="g-base"></div>
           </div>
+          <label class="overlay" id="overlay-row" hidden><input type="checkbox" id="overlay"> Show the zones on top</label>
         </div>
         <div class="maplegend" id="maplegend"></div>
         <div class="loading" id="loading">Loading scenarios…</div>
       </div>
       <div class="layerstrip">
-        <p><strong>Maps behind the plans.</strong> The plans are calculated from these. Select one to see it under the zoning.</p>
+        <p><strong>Choose a map.</strong> The first two are results. The others go into the
+          <button type="button" class="inline-link" data-open-about="a-how">calculation</button>.</p>
         <div id="layers" class="layers"></div>
       </div>
     </section>
@@ -142,13 +141,36 @@
       West Kalimantan). The planning region is the nature reserve plus a 10 km belt of surrounding
       village land on the Indonesian side (<span id="a-area"></span>). It stands in for a
       community-led landscape whose real village boundaries are not public.</p>
-    <p><strong>How plans are made.</strong> The region is split into 25 ha planning units. Each unit
-      goes to one of three zones: <em>protection</em>, <em>sustainable use / agroforestry</em>
-      (no forest clearing) or <em>community use</em> (not restricted by the plan). An integer
-      programme (the prioritizr/Marxan-with-Zones minimum-set formulation, solved with HiGHS) meets
-      the targets for forest types, indicator species and carbon at the smallest loss of
-      livelihood opportunity. The reserve is locked into protection.</p>
-    <p><strong>Limitations.</strong></p>
+    <h3 id="a-how">How the plans are calculated</h3>
+    <ol>
+      <li>The region is split into <span id="a-npu"></span> squares of 25 ha.</li>
+      <li>Each square gets its amounts of each forest type, species habitat, carbon and livelihood
+        opportunity, added up from the maps.</li>
+      <li>A solver gives every square one zone. It searches for the combination that reaches all
+        targets with the smallest loss of livelihood opportunity. With connectivity on, ragged zone
+        edges count as an extra cost. The nature reserve always stays protected.</li>
+      <li>This is repeated for all combinations of the settings, which gives the 150 plans.</li>
+    </ol>
+    <table class="zonerules">
+      <tr><th>Zone</th><th>Nature and carbon secured</th><th>Livelihood opportunity kept</th></tr>
+      <tr><td>Protection</td><td>100%</td><td>5%</td></tr>
+      <tr><td>Sustainable use / agroforestry</td><td>A share, set by "agroforestry compatibility"</td><td>50%</td></tr>
+      <tr><td>Community use</td><td>0%</td><td>100%</td></tr>
+    </table>
+    <p class="hint">In technical terms this is the minimum-set problem of prioritizr and Marxan with Zones,
+      solved as an integer programme with HiGHS to within 1% of the optimum.</p>
+    <h3 id="a-rules">The simple rules</h3>
+    <p><strong>Wildlife habitat.</strong> Every hectare gets a score from 0 to 1 for each species. It is
+      high in mature, well-connected forest below the species' elevation limit. It drops close to
+      villages, where hunting is more likely. Each species has its own settings. Pangolins and bearded
+      pigs, for example, also score in farmland mosaics, and hornbills do not.</p>
+    <p><strong>Livelihood opportunity.</strong> Every hectare gets a score from 0 to 1 for how useful it
+      could be for farming or agroforestry. Gentle slopes up to 8° and land below 500 m score highest.
+      Slopes above 30° and land above 1,000 m score zero. The score falls with walking or driving time
+      from the nearest village. Open land scores higher than young tree cover, and mature forest lowest.</p>
+    <p>These settings are placeholders informed by published species accounts. They are not fitted to
+      field data.</p>
+    <h3 id="a-limits">Limitations</h3>
     <ul>
       <li><strong>The seven species layers behave as one.</strong> They share their inputs and
         correlate at r ≥ 0.98, so no species target ever drives a plan. Lowland forest, riparian
@@ -186,6 +208,6 @@
   <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script type="module" src="app.js?v=4"></script>
+  <script type="module" src="app.js?v=5"></script>
 </body>
 </html>
