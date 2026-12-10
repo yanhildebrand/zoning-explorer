@@ -6,8 +6,17 @@
   <title>Gunung Nyiut Zoning Explorer</title>
   <meta name="description" content="Multi-zone conservation planning trade-offs between biodiversity, carbon and livelihoods for a community-forest landscape in West Kalimantan, Indonesian Borneo.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b6b3a'/%3E%3Cpath d='M16 5 7 21h6v6h6v-6h6z' fill='%23f4efe1'/%3E%3C/svg%3E">
+  <script>
+    // set the theme before first paint: saved choice, else the system setting
+    (() => {
+      let t = null;
+      try { t = localStorage.getItem("zoning-explorer-theme"); } catch { /* storage blocked */ }
+      if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
   <header class="topbar">
@@ -16,20 +25,34 @@
       <p class="subtitle">Biodiversity · carbon · livelihood trade-offs in a West Kalimantan forest landscape</p>
     </div>
     <nav class="toplinks">
+      <button type="button" id="tour-btn" class="linkbtn" disabled>Tour</button>
       <button type="button" id="about-btn" class="linkbtn">About &amp; limitations</button>
       <a href="methods.pdf" target="_blank" rel="noopener">Methods (PDF)</a>
       <a href="https://github.com/yanhildebrand/zoning-explorer" target="_blank" rel="noopener">Code</a>
+      <button type="button" id="theme-btn" class="themebtn">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+      </button>
     </nav>
   </header>
 
   <main class="layout">
     <aside class="panel" aria-label="Scenario controls and results">
       <section class="intro">
-        <p>Move the sliders to switch between <strong id="n-scen">150</strong> precomputed
-          zoning plans. Each plan meets its biodiversity and carbon targets at the
-          <em>least loss of livelihood opportunity</em>.</p>
-        <p class="caveat">Demonstrator built on open data. It is not a zoning recommendation;
-          see <button type="button" class="inline-link" data-open-about>limitations</button>.</p>
+        <p>An optimisation model calculated these <strong id="n-scen">150</strong> zoning plans from
+          public data: satellite maps of forest and carbon, elevation, roads and villages. Wildlife
+          habitat and <em>livelihood opportunity</em> are estimated from these with simple rules.</p>
+        <p>There is one plan per combination of the settings below. Each meets its targets with as
+          little loss of livelihood opportunity as possible.</p>
+        <p class="caveat">A demonstrator, not a zoning recommendation; see
+          <button type="button" class="inline-link" data-open-about>limitations</button>.</p>
+      </section>
+
+      <section>
+        <h2>All plans: the trade-off</h2>
+        <p class="hint" id="chart-hint">Every dot is a plan; the circled one is on the map. Click a dot to load it. The line varies only the biodiversity target.</p>
+        <div id="chart" class="chart"></div>
+        <div class="chart-legend" id="chart-legend"></div>
       </section>
 
       <section class="controls" aria-label="Scenario">
@@ -45,15 +68,17 @@
           <div class="ticks" id="t-carbon"></div>
           <p class="hint">Share of above-ground carbon to secure.</p>
         </div>
-        <div class="control">
-          <span class="label" id="l-compat">Agroforestry compatibility
-            <button type="button" class="info" aria-label="What is agroforestry compatibility?" data-tip="How much of a species' habitat value an agroforestry/sustainable-use zone keeps. Field data (camera traps, acoustics in agroforests vs forest) would pin this down; here it is a scenario axis.">?</button></span>
-          <div class="segmented" role="radiogroup" aria-labelledby="l-compat" id="g-compat"></div>
-        </div>
-        <div class="control">
-          <span class="label" id="l-conn">Connectivity
-            <button type="button" class="info" aria-label="What does connectivity do?" data-tip="Adds a boundary penalty so zones form compact, connected blocks, and protection cores are wrapped in sustainable-use buffers rather than bordering farmland directly.">?</button></span>
-          <div class="segmented" role="radiogroup" aria-labelledby="l-conn" id="g-conn"></div>
+        <div class="controlrow">
+          <div class="control">
+            <span class="label" id="l-compat">Agroforestry compatibility
+              <button type="button" class="info" aria-label="What is agroforestry compatibility?" data-tip="How much of a species' habitat value an agroforestry/sustainable-use zone keeps. Field data (camera traps, acoustics in agroforests vs forest) would pin this down; here it is a scenario axis.">?</button></span>
+            <div class="segmented" role="radiogroup" aria-labelledby="l-compat" id="g-compat"></div>
+          </div>
+          <div class="control">
+            <span class="label" id="l-conn">Connectivity
+              <button type="button" class="info" aria-label="What does connectivity do?" data-tip="Adds a boundary penalty so zones form compact, connected blocks, and protection cores are wrapped in sustainable-use buffers rather than bordering farmland directly.">?</button></span>
+            <div class="segmented" role="radiogroup" aria-labelledby="l-conn" id="g-conn"></div>
+          </div>
         </div>
       </section>
 
@@ -68,13 +93,6 @@
         <h2>Zone areas</h2>
         <div class="zonebar" id="zonebar"></div>
         <ul class="zonelegend" id="zonelegend"></ul>
-      </section>
-
-      <section>
-        <h2>Trade-off</h2>
-        <p class="hint" id="chart-hint">Every dot is a plan. The line follows the biodiversity slider at the current carbon target; click a dot to load that plan.</p>
-        <div id="chart" class="chart"></div>
-        <div class="chart-legend" id="chart-legend"></div>
       </section>
 
       <section>
@@ -153,9 +171,20 @@
       Code and data provenance: <a href="https://github.com/yanhildebrand/zoning-explorer" target="_blank" rel="noopener">GitHub</a></p>
   </dialog>
 
+  <div class="tour" id="tour" role="dialog" aria-labelledby="tour-title" aria-describedby="tour-text" tabindex="-1" hidden>
+    <h2 id="tour-title"></h2>
+    <p id="tour-text"></p>
+    <div class="tour-nav">
+      <span id="tour-count"></span>
+      <button type="button" id="tour-skip" class="linkbtn">Skip tour</button>
+      <button type="button" id="tour-back">Back</button>
+      <button type="button" id="tour-next" class="primary"></button>
+    </div>
+  </div>
+
   <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script type="module" src="app.js?v=2"></script>
+  <script type="module" src="app.js?v=3"></script>
 </body>
 </html>

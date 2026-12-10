@@ -22,6 +22,30 @@ async function fetchBin(name) {
   return new Uint8Array(await r.arrayBuffer());
 }
 
+// remembered between visits; if storage is blocked, choices last for this visit only
+const store = {
+  get: (k) => { try { return localStorage.getItem(`zoning-explorer-${k}`); } catch { return null; } },
+  set: (k, v) => { try { localStorage.setItem(`zoning-explorer-${k}`, v); } catch { /* blocked */ } },
+};
+
+/* ------------------------------------------------------------------ theme */
+// index.html sets the initial theme; a click saves a choice, until then the system setting applies
+function initTheme() {
+  const root = document.documentElement, btn = $("theme-btn");
+  const apply = (t) => {
+    root.dataset.theme = t;
+    btn.title = t === "dark" ? "Switch to light mode" : "Switch to dark mode";
+    btn.setAttribute("aria-label", btn.title);
+  };
+  apply(root.dataset.theme);
+  btn.addEventListener("click", () => {
+    const t = root.dataset.theme === "dark" ? "light" : "dark";
+    store.set("theme", t);
+    apply(t);
+  });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e) => { if (!store.get("theme")) apply(e.matches ? "dark" : "light"); });
+}
+
 /* ------------------------------------------------------------------ data */
 async function load() {
   const [meta, scen, zones, idxBytes, attrs, aoi, core, roads, places] = await Promise.all([
@@ -49,10 +73,10 @@ function zoneOf(k, i) {
   return (D.zones[k * D.bps + (i >> 2)] >> ((i & 3) * 2)) & 3;
 }
 
-function scenarioId() {
+function scenarioId(carbon = state.carbon) {
   const a = D.meta.axes;
   const b = Math.round(a.biodiversity_target[state.bio] * 100);
-  const c = Math.round(a.carbon_target[state.carbon] * 100);
+  const c = Math.round(a.carbon_target[carbon] * 100);
   return `b${pad2(b)}_c${pad2(c)}_${state.compat}_k${pad2(Math.round(state.conn * 10))}`;
 }
 const currentIndex = () => D.byId.get(scenarioId());
@@ -160,11 +184,84 @@ function initControls() {
   });
 }
 
-function placeTip(x, y) {
-  const tip = $("tooltip");
+function placeTip(x, y, tip = $("tooltip")) {
   const w = tip.offsetWidth, h = tip.offsetHeight;
   tip.style.left = `${Math.max(8, Math.min(x, innerWidth - w - 8))}px`;
   tip.style.top = `${Math.max(8, Math.min(y, innerHeight - h - 8))}px`;
+}
+
+/* ------------------------------------------------------------------ tour */
+const TOUR = [
+  { target: () => $("maplegend"), under: () => $("map"), title: "The map shows one zoning plan",
+    text: () => "Each 25 ha square is assigned to protection, agroforestry or community use. The dashed line is the existing nature reserve." },
+  { target: () => $("chart").closest("section"), block: "end", title: "How it compares with the others",
+    text: () => `Each dot is one of the ${D.scen.length} plans the model calculated. Further right secures more biodiversity; higher up keeps more livelihood opportunity. Select a dot to load its plan.` },
+  { target: () => $("s-carbon").closest(".control"), title: "Try the carbon target", text: carbonStep },
+  { target: () => $("about-btn"), below: true, title: "What it can't tell you",
+    text: () => "This is a demonstrator built on open data. Species habitat and livelihood opportunity are simple proxies, and deforestation threat is not included. The details are here." },
+];
+
+// worked example from the plan on screen, so the numbers always match what the slider will show
+function carbonStep() {
+  const c = D.meta.axes.carbon_target, top = c.length - 1;
+  const from = state.carbon, to = from === top ? 2 : top;
+  const kept = (i) => pct(D.scen[D.byId.get(scenarioId(i))].livelihood_retained_share);
+  return `Move it from ${pct(c[from])} to ${pct(c[to])}: ${to > from ? "more" : "less"} land is restricted, and the livelihood opportunity kept goes from ${kept(from)} to ${kept(to)}.`;
+}
+
+const tour = { step: -1, target: null };
+
+function placeTour() {
+  if (!tour.target) return;
+  const card = $("tour"), gap = 14, r = tour.target.getBoundingClientRect();
+  const right = (tour.target.closest(".panel") ?? tour.target).getBoundingClientRect().right + gap;
+  if (!TOUR[tour.step].below && right + card.offsetWidth <= innerWidth - 8) placeTip(right, r.top + (r.height - card.offsetHeight) / 2, card);
+  else { // narrow screens: above the target if it fits, so the results below it stay visible
+    const above = r.top - gap - card.offsetHeight, s = TOUR[tour.step];
+    const bottom = s.under ? s.under().getBoundingClientRect().bottom : r.bottom;
+    placeTip(r.left, above >= 8 && !s.below ? above : bottom + gap, card);
+  }
+}
+
+function showTour(i) {
+  const s = TOUR[i], last = i === TOUR.length - 1;
+  tour.target?.classList.remove("tour-target");
+  tour.step = i;
+  tour.target = s.target();
+  tour.target.classList.add("tour-target");
+  $("tour-title").textContent = s.title;
+  $("tour-text").textContent = s.text();
+  $("tour-count").textContent = `${i + 1} of ${TOUR.length}`;
+  $("tour-skip").hidden = last;
+  $("tour-back").hidden = i === 0;
+  $("tour-next").textContent = last ? "Done" : "Next";
+  $("tour").hidden = false;
+  if (last) document.querySelector(".panel").scrollTop = 0;
+  tour.target.scrollIntoView({ block: s.block ?? "center" });
+  placeTour();
+  $("tour").focus({ preventScroll: true });
+}
+
+function endTour() {
+  if (!tour.target) return;
+  tour.target.classList.remove("tour-target");
+  tour.target = null;
+  $("tour").hidden = true;
+  $("tour-btn").focus({ preventScroll: true });
+}
+
+// runs once the map is ready; links to a specific plan (with a #hash) open without the tour
+function initTour(autoStart) {
+  const start = () => { store.set("tour", "seen"); showTour(0); };
+  $("tour-btn").disabled = false;
+  $("tour-btn").addEventListener("click", start);
+  $("tour-skip").addEventListener("click", endTour);
+  $("tour-back").addEventListener("click", () => showTour(tour.step - 1));
+  $("tour-next").addEventListener("click", () => (tour.step < TOUR.length - 1 ? showTour(tour.step + 1) : endTour()));
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("about").open) endTour(); });
+  addEventListener("resize", placeTour);
+  addEventListener("scroll", placeTour, true);
+  if (autoStart && !store.get("tour") && !$("about").open) start();
 }
 
 /* ------------------------------------------------------------------ panel */
@@ -226,7 +323,7 @@ function el(tag, attrs = {}, parent) {
 }
 
 function renderChart(s) {
-  const W = 360, H = 250, m = { l: 40, r: 12, t: 10, b: 34 };
+  const W = 360, H = 208, m = { l: 40, r: 12, t: 18, b: 34 };
   const xs = D.scen.map((d) => d.biodiversity_secured_mean), ys = D.scen.map((d) => d.livelihood_retained_share);
   const bx = Object.values(D.meta.baseline.features).slice(0, -1);
   const baseX = bx.reduce((a, b) => a + b, 0) / bx.length, baseY = D.meta.baseline.livelihood_retained_share;
@@ -330,7 +427,7 @@ function zoningImage(k) {
   return canvas.toDataURL("image/png");
 }
 
-function initMap() {
+function initMap(onReady) {
   const b = D.meta.study_area.bounds_ll;
   map = new maplibregl.Map({
     container: "map",
@@ -386,6 +483,7 @@ function initMap() {
     map.resize();
     map.fitBounds([[b[0], b[1]], [b[2], b[3]]], { padding: 30, duration: 0 });
     renderMap();
+    onReady();
   });
 }
 
@@ -407,7 +505,7 @@ function onMapClick(e) {
   const A = D.attrs;
   const lock = A.lock[i] === "P" ? "locked: nature reserve" : A.lock[i] === "C" ? "locked: built-up" : "";
   new maplibregl.Popup({ maxWidth: "260px" }).setLngLat(e.lngLat).setHTML(`<div class="popup">
-    <b style="color:${z.color === "#d9d4c7" ? "inherit" : z.color}">${z.name}</b>${lock ? ` <small>(${lock})</small>` : ""}
+    <i class="swatch" style="background:${z.color}"></i><b>${z.name}</b>${lock ? ` <small>(${lock})</small>` : ""}
     <table>
       <tr><td>protected in</td><td>${pct(D.freq[i])} of plans</td></tr>
       <tr><td>forest 2024</td><td>${pct(A.forest2024[i])}</td></tr>
@@ -471,18 +569,21 @@ function render() {
   renderPanel(D.scen[k]);
   if (key !== lastKey) { renderMap(); lastKey = key; }
   writeHash();
+  placeTour();
 }
 
 (async () => {
+  initTheme();
   try {
     D = await load();
   } catch (err) {
     $("loading").textContent = `Could not load data (${err.message}). Serve the app over HTTP, e.g. python -m http.server.`;
     throw err;
   }
+  const deepLink = location.hash.length > 1;
   readHash();
   initControls();
-  initMap();
+  initMap(() => initTour(!deepLink));
   render();
   addEventListener("hashchange", () => {
     readHash();
